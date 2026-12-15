@@ -1,0 +1,21 @@
+# ESP-IDF build artifacts & generated configs
+build/
+sdkconfig
+sdkconfig.old
+managed_components/
+dependencies.lock
+
+# IDE & local tooling
+.vscode/
+.clangd
+.cache/
+
+# Temporary / OS / Office lock files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+*.tmp
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc

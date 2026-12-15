@@ -1,0 +1,21 @@
+# Target ESP32-WROOM-32
+CONFIG_IDF_TARGET="esp32"
+
+# Maximize CPU clock to 240 MHz for highest bit-bang timing precision & throughput
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ=240
+
+# Compiler optimization for high throughput in IRAM hot loops
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# FreeRTOS 1000 Hz tick for responsive timeouts (1 ms granularity)
+CONFIG_FREERTOS_HZ=1000
+
+# Watchdog settings: keep safety watchdogs enabled while accommodating slow-wire bursts
+CONFIG_ESP_INT_WDT=y
+CONFIG_ESP_INT_WDT_TIMEOUT_MS=300
+CONFIG_ESP_TASK_WDT_EN=y
+CONFIG_ESP_TASK_WDT_TIMEOUT_S=10
+
+# Larger main task stack for test buffers
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192

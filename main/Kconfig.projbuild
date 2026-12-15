@@ -1,0 +1,45 @@
+menu "Adaptive 2-Wire GPIO Link Configuration"
+
+    config LINK_TX_GPIO_W0
+        int "TX Wire 0 GPIO number"
+        default 32
+        range 0 33
+        help
+            GPIO pin driven by Tx Task for Wire 0.
+            Default GPIO 32 (paired with GPIO 33) uses isolated GPIO_OUT1_REG
+            for single-instruction simultaneous 2-wire updates with zero skew.
+
+    config LINK_TX_GPIO_W1
+        int "TX Wire 1 GPIO number"
+        default 33
+        range 0 33
+        help
+            GPIO pin driven by Tx Task for Wire 1.
+            Default GPIO 33 (paired with GPIO 32).
+
+    config LINK_RX_GPIO_W0
+        int "RX Wire 0 GPIO number"
+        default 25
+        range 0 33
+        help
+            GPIO pin monitored by Rx Task for Wire 0.
+            Connect externally to TX Wire 0 with a physical wire.
+            Default GPIO 25 (adjacent to GPIO 26 in GPIO_IN_REG).
+
+    config LINK_RX_GPIO_W1
+        int "RX Wire 1 GPIO number"
+        default 26
+        range 0 33
+        help
+            GPIO pin monitored by Rx Task for Wire 1.
+            Connect externally to TX Wire 1 with a physical wire.
+            Default GPIO 26 (adjacent to GPIO 25 in GPIO_IN_REG).
+
+    config LINK_ENABLE_VERBOSE_TRACE
+        bool "Enable detailed per-probe and adaptation logs"
+        default y
+        help
+            Print detailed eye-margin probing results, profile switches, and
+            periodic goodput statistics to UART monitor.
+
+endmenu
