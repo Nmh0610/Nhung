@@ -50,10 +50,11 @@ Ngay khi nạp xong và nối 2 dây dẫn (bất kỳ độ dài nào từ 10 c
 
 Dự án được tổ chức theo mô hình **Contract-First (chốt giao diện `.h` trước, triển khai `.c` song song)** với 5 module độc lập, không chồng chéo tệp:
 
-| Thành viên | Module phụ trách | Tệp mã nguồn sở hữu | Chức năng chính |
-|---|---|---|---|
-| **Nguyễn Minh Hiếu** | PHY Fast I/O & Xtensa Asm Engine | `main/phy_fast_io.h`, `main/phy_fast_io.c`, `main/protocol_config.h`, `sdkconfig.defaults` | Thang 12 profile đồng bộ APB (`P0..P11`), cấu hình GPIO bank & đo độ trễ APB, thanh ghi trực tiếp không `memw`, vòng lặp Inline Assembly Xtensa LX6 2-bit song song |
-| **Nguyễn Minh Hưng** | PHY Sync, Preamble & Long-Wire Engine | `main/phy_layer.h`, `main/phy_layer.c` | Phát/khóa Preamble + SFD khử trễ APB `(t_prev, t_now)`, trung bình đa sườn, bỏ phiếu đa số `MAJ3` / giả vi sai `DIFF_MAJ5`, API khung `phy_send/recv_frame` & `raw_burst` |
-| **Lâm Thế Anh Phúc** | Framing, Integrity & Eye-Margin Analyzer | `main/framing.h`, `main/framing.c` | Đóng/giải gói Header 10 byte, CRC-8 IRAM, xáo trộn 32-bit LFSR XOR gộp 1 lượt cùng hàm băm 4-lane `xxHash32`, bộ tạo chuỗi stress-test & phân tích mở mắt 5 pha |
-| **Bùi Minh Nghĩa** | Dual-Core Adaptive Link Layer (SAR/ARQ) | `main/link_layer.h`, `main/link_layer.c` | Tách biệt RAM tuyệt đối `s_tx` (Core 0) / `s_rx` (Core 1), huấn luyện nhị phân + tinh chỉnh dòng lái, Step-Down/Probe-Up backoff, SAR/ARQ, điều khiển Watchdog `ACK_FLAG_YIELD`, Hot-Plug |
-| **Nguyễn Như Huy** | System Integration & Verification Suite | `main/main.c`, `main/app_tests.h`, `main/app_tests.c`, `CMakeLists.txt`, `main/CMakeLists.txt`, `main/Kconfig.projbuild` | Điểm vào `app_main`, bộ kiểm thử toàn vẹn 10 mẫu (Test 1), benchmark Goodput 5 giây (Test 2), giám sát trực tiếp Hot-Plug (Test 3), tích hợp ESP-IDF build & Kconfig |
+| Thành viên | Module phụ trách | Tệp mã nguồn sở hữu | Phần báo cáo & Hình vẽ | Đóng góp |
+|---|---|---|---|---|
+| **Nguyễn Minh Hiếu** | PHY Fast I/O & Xtensa Asm Engine | `main/phy_fast_io.h`, `main/phy_fast_io.c`, `main/protocol_config.h`, `sdkconfig.defaults` | Chương 1, 3, Mục 9.2, Hình 2 & 8 | **20%** |
+| **Nguyễn Minh Hưng** | PHY Sync, Preamble & Long-Wire Engine | `main/phy_layer.h`, `main/phy_layer.c` | Chương 4, 5, Mục 8.1–8.2, Hình 3 & 4 | **20%** |
+| **Lâm Thế Anh Phúc** | Framing, Integrity & Eye-Margin Analyzer | `main/framing.h`, `main/framing.c` | Chương 6, 7 ("HUST"), Hình 5, 6 & 9 | **20%** |
+| **Bùi Minh Nghĩa** | Dual-Core Adaptive Link Layer (SAR/ARQ) | `main/link_layer.h`, `main/link_layer.c` | Chương 2, Mục 8.3, Watchdog Ch. 9, Hình 1 & 7 | **20%** |
+| **Nguyễn Như Huy** | System Integration & Verification Suite | `main/main.c`, `main/app_tests.h`, `main/app_tests.c`, `CMakeLists.txt`, `main/CMakeLists.txt`, `main/Kconfig.projbuild` | Mục 9.1, 9.3–9.4, Chương 10 & Kết luận, Hình 10 | **20%** |
+| **Tổng cộng (5 TV)** | **5 Module độc lập (Contract-First)** | **100% mã nguồn dự án** | **10 Chương báo cáo & 10 Hình (300 DPI)** | **100%** |
