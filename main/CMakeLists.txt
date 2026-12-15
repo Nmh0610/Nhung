@@ -4,6 +4,7 @@ set(LINK_PRIV_REQS esp_driver_gpio esp_timer esp_hw_support esp_rom esp_system f
 idf_component_register(
     SRCS
         "main.c"
+        "phy_fast_io.c"
         "phy_layer.c"
         "framing.c"
         "link_layer.c"
