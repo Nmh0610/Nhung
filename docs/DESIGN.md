@@ -1,142 +1,95 @@
-# Thiết Kế Giao Diện Truyền Thông 2 Dây Thích Nghi Tốc Độ Cao Trên ESP32-WROOM-32
+# Thiết Kế Giao Diện Truyền Thông 2 Dây Thích Nghi Trên ESP32-WROOM-32 (Phiên Bản Tinh Gọn Thuần C)
 
 ## 1. Tổng Quan Kiến Trúc Hệ Thống
 
-Hệ thống triển khai một ngăn xếp truyền thông đầy đủ gồm 3 tầng (**PHY → Framing → Adaptive MAC/ARQ + SAR**) chạy trên hai nhân CPU độc lập của một bo mạch **ESP32-WROOM-32**:
+Hệ thống triển khai ngăn xếp truyền thông 3 tầng (**PHY → Framing → Adaptive Link/ARQ**) chạy trên hai nhân CPU độc lập của cùng một bo mạch **ESP32-WROOM-32**, viết hoàn toàn bằng **C thuần** (không dùng Inline Assembly, không dùng UART/SPI/I2C/I2S/RMT, không thêm linh kiện ngoài):
 
-- **Tx Task (Core 0 / PRO_CPU)**: Chỉ thao tác cặp chân TX (`GPIO 32, 33`) và sở hữu hoàn toàn trạng thái phát (`tx_ctx_t`).
-- **Rx Task (Core 1 / APP_CPU)**: Chỉ thao tác cặp chân RX (`GPIO 25, 26`) và sở hữu hoàn toàn trạng thái thu (`rx_ctx_t`).
-- **Tính độc lập tuyệt đối**: Tx Task và Rx Task **không chia sẻ bất kỳ biến trạng thái, hàng đợi, semaphore hay dữ liệu điều khiển nào qua RAM**. Toàn bộ dữ liệu, đồng bộ, đo kênh, phản hồi ACK/NACK và khôi phục kết nối đều đi qua **02 dây dẫn vật lý ngoài**.
+- **Tx Task (Core 0 / PRO_CPU)**: Quản lý cặp chân `GPIO 32, 33` và sở hữu hoàn toàn ngữ cảnh `s_tx`.
+- **Rx Task (Core 1 / APP_CPU)**: Quản lý cặp chân `GPIO 25, 26` và sở hữu hoàn toàn ngữ cảnh `s_rx`.
+- **Cách ly bộ nhớ tuyệt đối**: `s_tx` và `s_rx` **không chia sẻ bất kỳ biến trạng thái hay dữ liệu nào qua RAM**. Toàn bộ dữ liệu, đồng bộ, đo kênh, phản hồi ACK/NACK và khôi phục kết nối đều đi qua **02 dây tín hiệu vật lý ngoài** (`GPIO 32 ↔ 25`, `GPIO 33 ↔ 26`, chung GND bo mạch).
 
-```
-+-------------------------------------------------------------------------+
-|                         ESP32-WROOM-32 (240 MHz)                        |
-|                                                                         |
-|  +---------------------------+           +---------------------------+  |
-|  |     Core 0 (PRO_CPU)      |           |     Core 1 (APP_CPU)      |  |
-|  |  App/Benchmark Producer   |           |  App/Verifier Consumer    |  |
-|  |             |             |           |             ^             |  |
-|  |             v             |           |             |             |  |
-|  |   Tx Task (SAR + ARQ +    |           |   Rx Task (SAR + ARQ +    |  |
-|  |    Channel Adaptation)    |           |    Eye-Margin Analyzer)   |  |
-|  |             |             |           |             ^             |  |
-|  |    Framing + Scrambler    |           |    Framing + Descrambler  |  |
-|  |             |             |           |             ^             |  |
-|  |  Adaptive 2-Wire PHY Tx   |           |  Adaptive 2-Wire PHY Rx   |  |
-|  |  (GPIO_OUT1 / GPIO_IN1)   |           |  (GPIO_IN / GPIO_OUT_W1T) |  |
-|  +------+------------+-------+           +------+------------+-------+  |
-|         |            |                          |            |          |
-|      GPIO32       GPIO33                     GPIO25       GPIO26        |
-+---------|------------|--------------------------|------------|----------+
-          |            |                          |            |
-          +------------+-------- Wire 0 ----------+            |
-                       +-------- Wire 1 -----------------------+
-                         (Chung GND nội bộ trên bo mạch)
-```
-
----
-
-## 2. Phân Tích Ràng Buộc Phần Cứng & Tối Ưu ESP32-WROOM-32
-
-### 2.1. Các yếu tố giới hạn hiệu năng trên ESP32
-1. **Bus APB 80 MHz (12.5 ns/chu kỳ)**: Dù CPU chạy 240 MHz (4.17 ns/chu kỳ), toàn bộ thanh ghi GPIO nằm trên bus APB.
-   - Ghi `GPIO_OUT1_REG`: posted write ~3–6 chu kỳ CPU.
-   - Đọc `GPIO_IN_REG`: non-posted APB read + bộ đồng bộ đầu vào 2 tầng (2 APB clock) → tốn ~9–12 chu kỳ CPU (~38–50 ns). Đây là nút thắt lớn nhất quyết định tốc độ lấy mẫu tối đa.
-2. **Xung đột thanh ghi 2 nhân & Skew nội bộ**:
-   - Nếu cả 2 core cùng ghi read-modify-write vào `GPIO_OUT_REG` (GPIO 0–31) sẽ xảy ra race condition.
-   - **Giải pháp**: Đưa 2 chân TX lên **`GPIO 32, 33`** — là 2 chân duy nhất có ngõ ra trong bank **`GPIO_OUT1_REG`** (`bit 0` = GPIO32, `bit 1` = GPIO33). TX ghi đồng thời cả 2 dây bằng đúng 1 lệnh `GPIO.out1.val = sym;` (0 dịch bit, 0 skew nội bộ, 0 xung đột với GPIO 0–31). RX đọc đồng thời 2 chân liên tiếp **`GPIO 25, 26`** qua `GPIO.in` và trích 2 bit bằng lệnh đơn chu kỳ `EXTUI` của Xtensa.
-3. **Jitter do ngắt & Flash Cache miss**:
-   - Đặt toàn bộ hàm hot-path PHY/CRC8/Scrambler trong **IRAM (`IRAM_ATTR`)** và bảng tra trong **DRAM (`DRAM_ATTR`)**.
-   - Dùng hai `portMUX_TYPE` độc lập cho mỗi core (`portENTER_CRITICAL`) trong các micro-burst ngắn (< 20 ms) để tắt ngắt cục bộ (loại bỏ jitter từ FreeRTOS 1 kHz tick) mà không khóa core kia và vẫn an toàn tuyệt đối cho Interrupt Watchdog (300 ms).
-4. **Hiệu ứng đường truyền dây dài không có linh kiện ngoài**:
-   - **Độ trễ lan truyền & RC Low-Pass**: Dây càng dài, điện dung ký sinh $C_{wire}$ (~50–100 pF/m) làm cạnh xung dốc chậm lại, gây nhiễu liên ký tự (ISI).
-   - **Phản xạ / Ringing**: Không có điện trở phối hợp trở kháng, độ dốc lớn (`CAP_3` = 40 mA) trên dây dài gây vọt lố và dao động tắt dần; điều chỉnh động `gpio_set_drive_capability()` (`CAP_1`/`CAP_2`/`CAP_3`) giúp cân bằng giữa tốc độ nạp tụ và giảm ringing.
-   - **Tránh thả nổi (Floating Input)**: Bật điện trở kéo xuống nội bộ (~45 kΩ, `GPIO_PULLDOWN_ENABLE`) trên tất cả chân khi ở chế độ Input (Hi-Z). Trạng thái Idle và trạng thái rút dây luôn là mức logic ổn định `(0, 0)`.
-
----
-
-## 3. Thiết Kế Tầng Vật Lý (Adaptive Half-Duplex 2-Wire PHY)
-
-### 3.1. Ba chế độ điều chế & lấy mẫu thích nghi
-Hệ thống dùng thang **12 cấu hình (Rate Profile Ladder: P0 → P11)** phủ dải tốc độ thô từ **20 Mbps xuống 40 kbps**, trải qua 3 chế độ vật lý:
-
-| Nhóm Profile | Chế độ PHY | Biểu diễn trên 2 dây | Tốc độ thô | Max Payload | Ứng dụng điển hình |
-|---|---|---|---|---|---|
-| **P0 – P5** | `2BIT_PAR` (Song song 2-bit) | 2 bit/symbol (`W0=b0, W1=b1`), lấy mẫu 1 điểm tại tâm mắt đã hiệu chuẩn | 20.0 → 3.0 Mbps | 2048 → 1024 B | Dây ngắn – trung bình (5 cm – 3 m) |
-| **P6 – P8** | `2BIT_MAJ3` (Song song + bỏ phiếu 3×) | 2 bit/symbol, lấy mẫu 3 điểm `(center - Δ, center, center + Δ)` và đa số theo bit `(a&b)|(b&c)|(a&c)` | 1.6 Mbps → 400 kbps | 512 → 256 B | Dây trung bình – dài có ringing/nhiễu (3 m – 20 m) |
-| **P9 – P11** | `DIFF_MAJ5` (Giả vi sai + bỏ phiếu 5×) | 1 bit/symbol: bit `1` = `(1,0)`, bit `0` = `(0,1)`; lấy mẫu 5 điểm ở vùng `[25%..75%]`, bỏ qua `(0,0)/(1,1)` | 166.7 → 40 kbps | 128 → 64 B | Dây rất dài / nhiễu nặng & chế độ nền `P11_BASE` |
-
-### 3.2. Đồng bộ đầu gói bằng Preamble 4 xung & Khử sai số lượng tử
-- Mỗi gói bắt đầu bằng **4 xung chuẩn `11` → `00`** có chu kỳ đều $D = 2 \cdot T_{pre}$ chu kỳ CPU.
-- RX ghi lại 4 mốc `CCOUNT` của 4 sườn lên (`00 → 11`): $t_0, t_1, t_2, t_3$.
-- Kiểm tra điều kiện hợp lệ $|(t_k - t_0) - k \cdot D| \le \text{tol}$ để loại bỏ xung nhiễu đơn lẻ.
-- Tính mốc tham chiếu tinh chỉnh:
-  $$t_{\text{anchor}} = t_0 + \frac{((t_1 - t_0) - D) + ((t_2 - t_0) - 2D) + ((t_3 - t_0) - 3D)}{4}$$
-  Phép trung bình 4 cạnh giúp giảm sai số lượng tử vòng lặp polling xuống còn ~±10 ns.
-- Trong suốt gói tin, cả TX và RX bám theo lưới thời gian tuyệt đối `next_t += sym_cycles` trên `CCOUNT` (2 core dùng chung thạch anh 240 MHz → **0 ppm trượt tần số** → không tích lũy sai số dù gói dài 2048 byte).
-
-### 3.3. Chống xung đột bus (Zero Bus Contention)
-- Nguyên tắc **TX-Master / RX-Slave**: RX mặc định luôn giữ cả 2 chân ở chế độ **Input (Hi-Z + Pull-Down)**.
-- TX sau khi phát xong Postamble (`00`) lập tức chuyển chân sang **Input (Hi-Z)** rồi mới chờ ACK.
-- RX chỉ bật Output sau khoảng bảo vệ $T_{\text{guard}}$ (≥ 25 µs) kể từ khi nhận xong gói hợp lệ, phát xong ACK ngắn (~10 byte ở tốc độ ACK thích nghi) rồi lập tức trả chân về **Input (Hi-Z)**.
-- TX chỉ được phát gói tiếp theo sau khi nhận xong ACK + $T_{\text{guard}}$ hoặc sau khi hết thời gian chờ ACK timeout (lúc này RX chắc chắn đã ở Hi-Z).
-
----
-
-## 4. Cấu Trúc Khung, Bảo Toàn Dữ Liệu Nhị Phân & Scrambling
-
-```
-+-----------+-----------+----------+--------------------+---------+-----------+
-| Preamble  | Header    | Hdr Gap  | Scrambled Payload  |  CRC32  | Postamble |
-| (4 pulses)| (10 bytes)| (>= 1us) | (0 .. 2048 bytes)  | (4 B)   |   (00)    |
-+-----------+-----------+----------+--------------------+---------+-----------+
+```text
++-----------------------------------------------------------------------+
+|                       ESP32-WROOM-32 (240 MHz)                        |
+|                                                                       |
+|  +-------------------------+           +---------------------------+  |
+|  |   Core 0 — Tx Task      |           |    Core 1 — Rx Task       |  |
+|  |  App Producer (Test)    |           |  App Verifier (Test)      |  |
+|  |           |             |           |             ^             |  |
+|  |           v             |           |             |             |  |
+|  |  Link Layer (SAR/ARQ/   |   CÁCH    |  Link Layer (SAR/ARQ/     |  |
+|  |   Training 6 Profile)   |    LY     |   Probe Verify / ACK)     |  |
+|  |           |             |    RAM    |             ^             |  |
+|  |  Framing (10B + CRC8 +  |           |  Framing (Sync + CRC8 +   |  |
+|  |   XOR + CRC32 IEEE)     |           |   CRC32 IEEE + Descramble)|  |
+|  |           |             |           |             ^             |  |
+|  |  PHY Fast I/O (C thuần) |           |  PHY Fast I/O (C thuần)   |  |
+|  |  GPIO_OUT1 / GPIO_IN1   |           |  GPIO_IN / GPIO_OUT_W1TS  |  |
+|  +-----+-----------+-------+           +-----+-------------+-------+  |
+|        |           |                         |             |          |
+|     GPIO 32     GPIO 33                   GPIO 25       GPIO 26       |
++--------|-----------|-------------------------|-------------|----------+
+         |           |                         |             |
+         +-----------+------- Wire 0 (W0) -----+             |
+                     +------- Wire 1 (W1) -------------------+
 ```
 
-- **Header (10 bytes, packed)**:
-  - `sync0 = 0xA5`, `sync1 = 0x5A` (2 B)
-  - `type` (1 B): `DATA`, `ACK`, `NACK`, `HELLO`, `HELLO_ACK`, `PROBE_PREP`, `PROBE_REPORT`, `CFG_SET`
-  - `flags` (1 B): `MSG_START`, `MSG_END`, trạng thái ACK (`OK` / `DUP` / `CRC_ERR`)
-  - `seq` (2 B): Số thứ tự khung (modulo 65536)
-  - `payload_len` (2 B): Độ dài chính xác của dữ liệu nhị phân (0..2048)
-  - `session_id` (1 B): Nhận diện phiên để khôi phục liền mạch khi rút/cắm lại dây
-  - `hdr_crc8` (1 B): CRC-8 bảo vệ 9 byte đầu
-- **Tính trong suốt cho dữ liệu nhị phân bất kỳ**:
-  - Dùng **Length-Prefixed Framing** → không cần byte-stuffing (0% overhead tăng kích thước dù dữ liệu chứa `0xA5 0x5A`, toàn `0x00` hay toàn `0xFF`).
-  - **Whitening/Scrambling không overhead**: XOR payload với bảng giả ngẫu nhiên LFSR 256 byte xoay theo `seq` → cân bằng mật độ chuyển mức `0`/`1`, triệt tiêu chuỗi bit dài giống nhau gây trôi ngưỡng/ISI trên dây dài.
-  - **CRC32 ROM (`esp_rom_crc32_le`)**: Kiểm tra toàn vẹn toàn bộ payload với tốc độ rất cao (chạy từ ROM không chiếm Flash cache).
-- **Header Gap (≥ 1 µs)**: Khoảng nghỉ nhỏ giữa Header và Payload cho phép RX kiểm tra `sync` và `hdr_crc8` ngay trên đường bay; nếu header lỗi, RX hủy thu ngay lập tức mà không chờ hết payload.
+---
+
+## 2. Tối Ưu Phần Cứng Bằng C Thuần (Module 1 — `phy_fast_io.h/.c`)
+
+1. **Truy cập trực tiếp thanh ghi GPIO thay cho `gpio_set_level()`**:
+   - Đưa 2 chân phát lên **`GPIO 32, 33`** vì chúng nằm gọn tại bit `0` và bit `1` của thanh ghi `GPIO_OUT1_REG` → ghi đồng thời 2 bit chỉ bằng 1 câu lệnh C chuẩn: `*(volatile uint32_t *)GPIO_OUT1_REG = sym;` (nhanh gấp ~10 lần hàm thư viện, 0 lệch pha giữa 2 dây).
+   - Đưa 2 chân thu lên **`GPIO 25, 26`** nằm liền kề trong `GPIO_IN_REG` → đọc đồng thời 2 bit trong 1 lệnh: `(*(volatile uint32_t *)GPIO_IN_REG >> 25) & 0x3U`.
+2. **Định thời chính xác theo `CCOUNT` (240 MHz)**:
+   - Hai nhân CPU trên cùng 1 chip ESP32 dùng chung thạch anh 240 MHz (**0 ppm trượt tần số**). Nhờ vậy, chỉ cần đồng bộ đầu gói bằng Preamble là cả Tx và Rx bám chặt lưới thời gian `next_t += sym_cycles` suốt cả khung 8 KB mà không cần dây Clock riêng.
+3. **Đặt hàm tốc độ cao trên IRAM (`IRAM_ATTR`) & chống xung đột bus**:
+   - Mặc định cả hai bên đặt chân ở trạng thái **Input (Hi-Z) + Pull-Down nội (~45 kΩ)** để trạng thái nghỉ luôn là mức logic `00` sạch nhiễu và không bao giờ xảy ra chập nguồn hai đầu đẩy.
 
 ---
 
-## 5. Cơ Chế Tự Thích Nghi Kênh Truyền (Channel Adaptability)
+## 3. Thang 6 Bậc Tốc Độ Thích Nghi (`P0 → P5`)
 
-### 5.1. Đo độ mở mắt tín hiệu (5-Point Eye-Margin Probing)
-Khi đánh giá một cấu hình ứng viên `(profile, drive_strength)`:
-1. TX gửi `PROBE_PREP` ở tốc độ đang hoạt động an toàn; RX xác nhận `ACK` và mở cửa sổ đo có thời hạn cố định (đảm bảo không xung đột bus dù probe thất bại hoàn toàn).
-2. TX phát **5 tiểu gói kiểm thử (64 byte Stress Pattern)** chứa mẫu chuyển mức tần số tối đa (`0x55`, `0xAA`), mẫu crosstalk ngược pha 2 dây (`0x33`, `0xCC`), mẫu ISI (`0x00`, `0xFF`, `0x01`, `0xFE`) và chuỗi PRBS.
-3. RX lấy mẫu lần lượt 5 tiểu gói tại **5 pha khác nhau trong chu kỳ symbol**: `20%`, `35%`, `50%`, `65%`, `80%` của $T_{sym}$ và đếm chính xác số bit lỗi tại từng pha.
-4. RX gửi `PROBE_REPORT` về cho TX chứa mặt nạ 5 bit đạt 0 lỗi (`pass_mask`) và tổng số bit lỗi:
-   - Một cấu hình được chấp nhận khi có **ít nhất 2 điểm pha liền kề đạt 0 lỗi** (độ mở mắt ≥ 30% chu kỳ symbol).
-   - Pha lấy mẫu tối ưu (`best_phase_pct`) được chọn ngay tại **tâm của dải pha không lỗi rộng nhất** — tự động bù sai lệch trễ cạnh lên/xuống và độ trễ bộ đồng bộ APB.
+| ID | Tên Profile | Chế độ PHY | `sym_cycles` (thời gian 1 sym) | `pre_h` (1H) | Max Payload | Raw Bitrate | ACK Profile | Ứng dụng |
+|---|---|---|---|---|---|---|---|---|
+| **P0** | `P0_10M_PAR` | `2BIT_PAR` (2 bit, tâm 50%) | `48` (`200 ns`) | `240` (`1.0 µs`) | `8192 B` | **10.0 Mbps** | `P2` (3M) | Dây ngắn (< 1 m) |
+| **P1** | `P1_6M_PAR` | `2BIT_PAR` (2 bit, tâm 50%) | `80` (`333 ns`) | `240` (`1.0 µs`) | `8192 B` | **6.0 Mbps** | `P3` (1M) | Dây vừa (~1–5 m) |
+| **P2** | `P2_3M_PAR` | `2BIT_PAR` (2 bit, tâm 50%) | `160` (`667 ns`) | `240` (`1.0 µs`) | `4096 B` | **3.0 Mbps** | `P3` (1M) | Dây trung bình (~5–15 m) |
+| **P3** | `P3_1M_MAJ3` | `2BIT_MAJ3` (2 bit, lọc 3 mẫu) | `480` (`2.0 µs`) | `480` (`2.0 µs`) | `1024 B` | **1.0 Mbps** | `P4` (200k) | Dây dài (~15–40 m) |
+| **P4** | `P4_200K_DIFF` | `DIFF_MAJ5` (1 bit vi sai, lọc 5 mẫu) | `1200` (`5.0 µs`) | `1200` (`5.0 µs`) | `256 B` | **200 kbps** | `P5` (25k) | Dây rất dài (~40–120 m) |
+| **P5** | `P5_25K_BASE` | `DIFF_MAJ5` (1 bit vi sai, lọc 5 mẫu) | `9600` (`40 µs`) | `4800` (`20 µs`) | `64 B` | **25 kbps** | `P5` (25k) | **Kênh gốc BASE & dây siêu dài (100–400 m+)** |
 
-### 5.2. Thuật toán chọn cấu hình & Thích nghi thời gian thực
-1. **Khởi tạo (Initial Training)**:
-   - Bắt tay ở `P11_BASE` (40 kbps vi sai, hoạt động ổn định cả với dây dài hàng chục mét).
-   - Dùng **tìm kiếm nhị phân (Binary Search)** trên thang `P0..P11` để nhanh chóng tìm tốc độ cao nhất đạt chuẩn độ mở mắt (chỉ mất ~4 bước đo ≈ 50–150 ms).
-   - Thử tối ưu **`drive_capability`** (`CAP_3`, `CAP_2`, `CAP_1`) tại mức tốc độ tìm được để chọn độ mở mắt rộng nhất (giảm ringing trên dây dài, tăng tốc độ cạnh trên dây ngắn).
-   - Chốt cấu hình qua `CFG_SET` (kèm cơ chế tự hồi về `P11_BASE` nếu mất đồng bộ).
-2. **Thích nghi liên tục khi đang truyền (Runtime Rate Control)**:
-   - **Step-down tức thì**: Theo dõi tỷ lệ truyền lại/lỗi CRC trên cửa sổ trượt 16 gói; nếu lỗi > 18% hoặc 1 gói phải gửi lại ≥ 3 lần → hạ 1 bậc profile ngay lập tức.
-   - **Probe-up định kỳ**: Nếu đang chạy chậm hơn `P0` và truyền thành công liên tục (vd. 120 gói sạch liên tiếp), TX tự thực hiện 1 lượt probe nhanh ở mức `profile - 1` (chỉ tốn ~1–2 ms). Nếu người dùng thay dây dài bằng dây ngắn, hệ thống tự động tăng tốc trở lại mà không cần can thiệp.
+- **Lọc nhiễu Preamble 3 mẫu (`port_read_debounced`)**: Riêng ở các bậc dây rất dài (`P4`, `P5`, khi `pre_h >= 1200`), Rx yêu cầu 3 lần đọc liên tiếp cho cùng giá trị trước khi chấp nhận cạnh lên/xuống của Preamble — giúp chống gai nhiễu EMI 50 Hz hiệu quả trên cáp hàng trăm mét.
+- **Postamble co giãn**: Dây ngắn xả về `00` trong `≤ 1.5 µs` để giữ tốc độ cao; dây dài tự kéo dài thời gian xả chủ động lên đến `20 µs` (`4800` chu kỳ) để xả sạch điện dung cáp trước khi nhả Hi-Z.
 
 ---
 
-## 6. Xử Lý Lỗi, Timeout & Khôi Phục Nóng (Hot-Plug Recovery)
+## 4. Đồng Bộ Khung, Framing & Toàn Vẹn Dữ Liệu (Module 2 & 3)
 
-- **ARQ Stop-and-Wait có khử trùng lặp**:
-  - Mỗi khung mang `seq` tăng dần; nếu `ACK` bị mất và TX phát lại cùng `seq`, RX nhận ra `seq == expected_seq - 1`, trả `ACK_DUP` và không giao trùng dữ liệu lên tầng ứng dụng.
-- **Phát hiện mất kết nối (rút 1 hoặc cả 2 dây)**:
-  - **TX**: Sau 5 lần timeout ACK liên tiếp → chuyển sang trạng thái `LINK_SEARCH`, phát beacon `HELLO` định kỳ ở `P11_BASE`.
-  - **RX**: Không nhận được khung hợp lệ nào quá `RX_LINK_TIMEOUT_MS` (300 ms) → giữ chân ở Input (Hi-Z + Pull-Down) và tự rơi về `LINK_SEARCH` lắng nghe ở `P11_BASE`.
-- **Tự khôi phục liền mạch khi cắm lại dây**:
-  - Ngay khi kết nối vật lý được nối lại (kể cả bằng dây có độ dài khác hẳn!), hai bên tự bắt tay `HELLO`/`HELLO_ACK` (trao đổi `session_id` và `expected_seq`), chạy lại **Auto-Training** cho dây mới, và tiếp tục truyền dữ liệu đúng từ vị trí `seq` đang dang dở mà không mất hay sai thứ tự byte nào.
+```text
++---------------+------------+----------+--------------------+----------+-----------+
+| Preamble+SFD  | Header     | Hdr Gap  | Scrambled Payload  |  CRC-32  | Postamble |
+| (5×1H + 3H)   | (10 byte)  | (≥ 2 µs) | (0 .. 8192 byte)   | (4 byte) |  (00)     |
++---------------+------------+----------+--------------------+----------+-----------+
+```
+
+- **Preamble + SFD**: Phát 5 xung `1H` (`11`→`00`) nối tiếp bằng 1 xung duy nhất rộng `3H` (SFD). Rx đo trung bình tối đa 4 cạnh lên gần nhất để khóa mốc `t_data0` chính xác, sau đó luôn lấy mẫu tại **tâm 50%** của từng symbol (`t_data0 + sym_cycles / 2`).
+- **Header 10 byte (`link_frame_hdr_t`)**: `sync0 (0xA5)`, `sync1 (0x5A)`, `type`, `flags`, `seq (2B)`, `payload_len (2B)`, `session_id`, `hdr_crc8 (poly 0x07)`. Nhờ trường `payload_len` (Length-Prefixed Framing), dữ liệu nhị phân bất kỳ (kể cả chứa `0xA5 0x5A`, `0x00`, `0xFF`) đều đi qua nguyên vẹn không cần chèn byte giả.
+- **XOR Scrambler**: XOR từng byte payload với chuỗi khóa 64 byte xoay vị trí theo `seq` để cân bằng mật độ bit `0`/`1`, triệt tiêu chuỗi dài không đổi mức trên dây dài.
+- **CRC-32 chuẩn IEEE 802.3 (`0xEDB88320`)**: Bảo vệ toàn bộ payload với độ tin cậy tiêu chuẩn công nghiệp.
+
+---
+
+## 5. Cơ Chế Tự Thích Nghi & Phục Hồi Nóng (Module 4 — `link_layer.h/.c`)
+
+1. **Khởi tạo & Training (Vòng `for` đơn giản `P0 → P4`)**:
+   - Hai bên luôn bắt tay `HELLO` / `HELLO_ACK` trên kênh gốc `P5_25K_BASE` (`25 kbps`).
+   - Tx chạy vòng `for` từ `P0` xuống `P4`: ở mỗi bậc `p`, Tx gửi `PROBE_REQ(p)` rồi truyền **3 khung kiểm thử `PROBE_DATA` (128 byte mẫu khó + CRC-32)** và yêu cầu nhận đủ **3/3 `ACK`** ở chiều ngược lại.
+   - Bậc nhanh nhất đầu tiên đạt `3/3 OK` được chốt ngay qua lệnh `CFG_SET` + `PING` xác nhận (nếu không bậc nào đạt thì dùng luôn `P5_25K_BASE` siêu bền).
+2. **Thích nghi động khi đang truyền (`CONNECTED`)**:
+   - **Step-Down**: Theo dõi cửa sổ 16 khung gần nhất; nếu có $\ge 3$ khung phải gửi lại (hoặc 1 khung lỗi liên tiếp) → tự hạ xuống `p + 1`.
+   - **Probe-Up**: Sau 100 khung sạch liên tiếp và đủ chu kỳ chờ (`3s → 6s → 12s`) → thử `p - 1` bằng 3 khung mẫu; nếu đạt `3/3 OK` thì nâng tốc độ lên.
+3. **Timeout & Hot-Plug Recovery**:
+   - Mất liên tiếp 5 ACK (Tx) hoặc im lặng quá 400 ms (Rx) → cả hai tự quay về trạng thái `SEARCH` trên `P5_25K_BASE`.
+   - Khi cắm lại dây (hoặc đổi dây độ dài khác), hai bên so khớp `session_id`, tự đào tạo lại tốc độ phù hợp cho dây mới và tiếp tục truyền đúng gói `seq` đang dở (**0 byte mất, 0 byte trùng**).
+4. **Bảo vệ Watchdog đồng bộ (`ACK_FLAG_YIELD`)**: Mỗi `1.5 s`, Rx bật cờ `ACK_FLAG_YIELD` trong gói ACK để cả Core 0 và Core 1 cùng nghỉ 2–3 ms nuôi Idle Task Watchdog mà không gây rớt gói.

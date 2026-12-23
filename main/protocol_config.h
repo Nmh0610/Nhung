@@ -11,88 +11,80 @@ extern "C" {
 #endif
 
 /* ============================================================================
- * GPIO Pin Configuration (from Kconfig, optimal defaults for ESP32-WROOM-32)
- *   Wire 0: GPIO 32 (TX) <-----> GPIO 25 (RX)
- *   Wire 1: GPIO 33 (TX) <-----> GPIO 26 (RX)
+ * Cau hinh 2 day tin hieu GPIO vat ly (mac dinh cho ESP32-WROOM-32)
+ *   Day 0 (W0): GPIO 32 (Tx Core 0) <-----> GPIO 25 (Rx Core 1)
+ *   Day 1 (W1): GPIO 33 (Tx Core 0) <-----> GPIO 26 (Rx Core 1)
  * ============================================================================ */
-#define LINK_TX_W0_GPIO         ((gpio_num_t)CONFIG_LINK_TX_GPIO_W0)
-#define LINK_TX_W1_GPIO         ((gpio_num_t)CONFIG_LINK_TX_GPIO_W1)
-#define LINK_RX_W0_GPIO         ((gpio_num_t)CONFIG_LINK_RX_GPIO_W0)
-#define LINK_RX_W1_GPIO         ((gpio_num_t)CONFIG_LINK_RX_GPIO_W1)
+#define LINK_TX_W0_GPIO             ((gpio_num_t)CONFIG_LINK_TX_GPIO_W0)
+#define LINK_TX_W1_GPIO             ((gpio_num_t)CONFIG_LINK_TX_GPIO_W1)
+#define LINK_RX_W0_GPIO             ((gpio_num_t)CONFIG_LINK_RX_GPIO_W0)
+#define LINK_RX_W1_GPIO             ((gpio_num_t)CONFIG_LINK_RX_GPIO_W1)
 
-/* CPU clock assumptions (configured to 240 MHz in sdkconfig.defaults) */
-#define LINK_CPU_FREQ_MHZ       (240U)
-#define LINK_US_TO_CYCLES(us)   ((uint32_t)(us) * LINK_CPU_FREQ_MHZ)
+/* Tan so CPU ESP32 (240 MHz trong sdkconfig.defaults) */
+#define LINK_CPU_FREQ_MHZ           (240U)
 
 /* ============================================================================
- * PHY Modulation Modes
+ * 3 che do truyen vat ly (tu nhanh -> chong nhieu day sieu dai)
  * ============================================================================ */
 typedef enum {
-    PHY_MOD_2BIT_PAR  = 0,  /* 2 bits/symbol parallel, single center-eye sample */
-    PHY_MOD_2BIT_MAJ3 = 1,  /* 2 bits/symbol parallel, 3-point bitwise majority vote */
-    PHY_MOD_DIFF_MAJ5 = 2,  /* 1 bit/symbol pseudo-differential (01/10), 5-point vote */
+    PHY_MOD_2BIT_PAR  = 0,  /* Song song 2 bit/lan, lay 1 mau giua bit (day ngan/vua) */
+    PHY_MOD_2BIT_MAJ3 = 1,  /* Song song 2 bit/lan, lay 3 mau bau da so (day dai) */
+    PHY_MOD_DIFF_MAJ5 = 2,  /* Gia vi sai 1 bit/lan (01/10), lay 5 mau da so (day sieu dai) */
 } phy_mod_t;
 
 /* ============================================================================
- * Rate Profile Descriptor
+ * Cau truc mo ta 1 bac toc do (Profile)
  * ============================================================================ */
 typedef struct {
-    uint8_t        id;
-    const char    *name;
-    phy_mod_t      mod;
-    uint32_t       sym_cycles;       /* CPU cycles per symbol @ 240 MHz */
-    uint32_t       pre_half_cycles;  /* Half-period of preamble anchor pulses */
-    uint32_t       hdr_gap_cycles;   /* Gap between header and payload for on-the-fly CRC8 */
-    uint16_t       max_payload;      /* Optimal max payload bytes for this profile */
-    uint32_t       raw_bps;          /* Nominal raw wire bitrate (bits/sec) */
-    gpio_drive_cap_t default_drive;  /* Default GPIO drive strength */
-    uint8_t        ack_profile_id;   /* Conservative profile used for ACK/NACK return */
+    uint8_t          id;
+    const char      *name;
+    phy_mod_t        mod;
+    uint32_t         sym_cycles;       /* So chu ky CPU 240MHz cho 1 symbol */
+    uint32_t         pre_half_cycles;  /* Do rong 1 xung Preamble (1H) */
+    uint32_t         hdr_gap_cycles;   /* Khoang nghi giua Header va Payload */
+    uint16_t         max_payload;      /* Kich thuoc payload toi da 1 khung (byte) */
+    uint32_t         raw_bps;          /* Toc do tho ly thuyet (bit/giay) */
+    gpio_drive_cap_t default_drive;    /* Dong lai chan GPIO mac dinh */
+    uint8_t          ack_profile_id;   /* Bac cham an toan dung de tra ACK */
 } phy_profile_t;
 
-#define LINK_NUM_PROFILES       (12U)
-#define LINK_PROFILE_FASTEST    (0U)
-#define LINK_PROFILE_BASE       (11U)  /* Ultra-reliable 40 kbps Diff-Maj5 discovery profile */
+/* 6 bac toc do tu P0 (10 Mbps) xuong P5 (25 kbps - kenh goc BASE) */
+#define LINK_NUM_PROFILES           (6U)
+#define LINK_PROFILE_FASTEST        (0U)
+#define LINK_PROFILE_BASE           (5U)
 
-/* Maximum payload / frame buffer sizing */
-#define LINK_MAX_PAYLOAD_BYTES  (16384U)
-#define LINK_FRAME_HDR_SIZE     (10U)
-#define LINK_FRAME_CRC32_SIZE   (4U)
-#define LINK_MAX_WIRE_BYTES     (LINK_FRAME_HDR_SIZE + LINK_MAX_PAYLOAD_BYTES + LINK_FRAME_CRC32_SIZE)
+/* Kich thuoc khung truyen */
+#define LINK_MAX_PAYLOAD_BYTES      (8192U)
+#define LINK_FRAME_HDR_SIZE         (10U)
+#define LINK_FRAME_CRC32_SIZE       (4U)
 
-/* ============================================================================
- * Channel Probing & Eye-Margin Sweep Parameters
- * ============================================================================ */
-#define LINK_PROBE_PHASES       (5U)
-#define LINK_PROBE_SUB_BYTES    (64U)   /* 512 bits per phase point */
-#define LINK_PROBE_GAP_US       (240U)  /* Gap between phase sub-bursts */
-#define LINK_PROBE_PREP_GUARD_US (160U) /* Delay after PROBE_PREP ACK before burst 0 */
+/* Tham so do kenh tu dong (gui 3 khung thu 128 byte co CRC-32) */
+#define LINK_PROBE_NUM_FRAMES       (3U)
+#define LINK_PROBE_PAYLOAD_BYTES    (128U)
 
-/* ============================================================================
- * Half-Duplex Turnaround & Timeout Timing Parameters
- * ============================================================================ */
-#define LINK_TURNAROUND_GUARD_US    (18U)   /* Base guard before RX drives ACK (+ 1 symbol margin) */
-#define LINK_POST_ACK_GUARD_US      (14U)   /* Base guard after TX receives ACK (+ 1 symbol margin) */
+/* Khoang an toan dao chieu ban song cong (micro-giay) */
+#define LINK_TURNAROUND_GUARD_US    (25U)
+#define LINK_POST_ACK_GUARD_US      (20U)
 
-/* Link recovery & adaptation thresholds */
-#define LINK_TX_MAX_RETRIES_FRAME   (6U)    /* Retries before triggering step-down / re-search */
-#define LINK_TX_CONSEC_TO_DOWN      (5U)    /* Consecutive ACK timeouts => LINK DOWN */
-#define LINK_RX_IDLE_TIMEOUT_MS     (350U)  /* RX returns to BASE SEARCH if silent > 350 ms */
-#define LINK_HELLO_INTERVAL_MS      (40U)   /* Beacon interval while searching */
-#define LINK_ADAPT_WIN_SIZE         (16U)   /* Sliding window for runtime FER tracking */
-#define LINK_STEPDOWN_ERR_THRESH    (3U)    /* >= 3 errored frames in window => step down */
-#define LINK_PROBEUP_CLEAN_FRAMES   (120U)  /* Clean frames before probing one step faster */
-#define LINK_PROBEUP_MIN_INTERVAL_MS (2500U)/* Minimum interval between upward probes */
+/* Nguong tu thich nghi & phuc hoi khi dut day */
+#define LINK_TX_MAX_RETRIES_FRAME   (6U)    /* So lan gui lai toi da 1 khung */
+#define LINK_TX_CONSEC_TO_DOWN      (5U)    /* Mat 5 ACK lien tiep -> LINK DOWN */
+#define LINK_RX_IDLE_TIMEOUT_MS     (400U)  /* Rx im lang > 400 ms -> ve SEARCH */
+#define LINK_HELLO_INTERVAL_MS      (40U)   /* Chu ky phat HELLO khi tim ket noi */
+#define LINK_ADAPT_WIN_SIZE         (16U)   /* Cua so theo doi 16 khung gan nhat */
+#define LINK_STEPDOWN_ERR_THRESH    (3U)    /* >= 3 khung loi / 16 khung -> ha bac */
+#define LINK_PROBEUP_CLEAN_FRAMES   (100U)  /* 100 khung sach lien tiep -> thu len bac */
+#define LINK_PROBEUP_MIN_INTERVAL_MS (3000U)/* Khoang cach toi thieu giua 2 lan thu len bac */
 
-/* Task configuration (pinned to two distinct cores) */
+/* Cau hinh 2 Task chay doc lap tren 2 nhan CPU */
 #define LINK_TX_TASK_CORE           (0)
 #define LINK_RX_TASK_CORE           (1)
 #define LINK_TX_TASK_PRIO           (5)
 #define LINK_RX_TASK_PRIO           (5)
 #define LINK_TASK_STACK_SIZE        (8192)
 
-/* Global read-only profile table & phase sweep grid */
+/* Bang 6 Profile chi doc (dinh nghia trong phy_fast_io.c) */
 extern const phy_profile_t g_phy_profiles[LINK_NUM_PROFILES];
-extern const uint8_t       g_probe_phase_pct[LINK_PROBE_PHASES];
 
 static inline const phy_profile_t *link_get_profile(uint8_t id)
 {
