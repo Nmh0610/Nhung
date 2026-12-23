@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-23T11:20:00.000Z" agent="draw.io" version="24.7.17" type="device">
+  <diagram id="fig3" name="3. An toàn điện Push-Pull &amp; Hi-Z">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="370" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="&lt;b&gt;Cơ chế đảo chiều bán song công (Half-Duplex) an toàn điện — Không cần điện trở ngoài&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#1b365d;fontSize=14.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="10" y="8" width="1020" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontColor=#1e293b;fontSize=12;strokeWidth=1.8;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="20" y="44" width="316" height="306" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;(a) Pha Tx phát dữ liệu (AN TOÀN)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#15803d;fontSize=11.5;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="20" y="44" width="316" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="&lt;b&gt;Tx GPIO (Core 0)&lt;/b&gt;&lt;br/&gt;Push-Pull OUTPUT&lt;br/&gt;Chủ động lái 3.3V / 0V" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1e293b;fontSize=10.5;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="32" y="96" width="112" height="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="&lt;b&gt;Rx GPIO (Core 1)&lt;/b&gt;&lt;br/&gt;Hi-Z INPUT&lt;br/&gt;Pull-Down nội ~45 kΩ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#0e8088;fontColor=#1e293b;fontSize=10.5;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="212" y="96" width="112" height="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#1d4ed8;strokeWidth=2.6;fontColor=#1d4ed8;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="144" y="168" as="sourcePoint"/>
+            <mxPoint x="212" y="168" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8" value="&lt;b&gt;W0, W1&lt;br/&gt;Dữ liệu&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#1d4ed8;fontSize=10;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="145" y="118" width="66" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="Cạnh xung dựng nhanh; khi nghỉ hoặc rút dây,&lt;br/&gt;Pull-Down nội giữ dây ổn định ở mức 00." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#1e293b;fontSize=10.5;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="34" y="240" width="288" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontColor=#1e293b;fontSize=12;strokeWidth=1.8;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="362" y="44" width="316" height="306" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="&lt;b&gt;(b) Pha Rx trả ACK sau Guard (AN TOÀN)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1d4ed8;fontSize=11.5;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="362" y="44" width="316" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="&lt;b&gt;Tx GPIO (Core 0)&lt;/b&gt;&lt;br/&gt;Hi-Z INPUT&lt;br/&gt;Đã nhả bus, chờ ACK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#6c8ebf;fontColor=#1e293b;fontSize=10.5;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="374" y="96" width="112" height="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="&lt;b&gt;Rx GPIO (Core 1)&lt;/b&gt;&lt;br/&gt;Push-Pull OUTPUT&lt;br/&gt;Phát ACK 10B rồi Hi-Z" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0f0ec;strokeColor=#0e8088;fontColor=#1e293b;fontSize=10.5;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="554" y="96" width="112" height="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="" style="endArrow=none;startArrow=classic;html=1;rounded=0;strokeColor=#0e7490;strokeWidth=2.6;fontColor=#0e7490;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="486" y="168" as="sourcePoint"/>
+            <mxPoint x="554" y="168" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="15" value="&lt;b&gt;ACK /&lt;br/&gt;NACK&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#0e7490;fontSize=10;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="487" y="118" width="66" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="Kỷ luật TX-Master / RX-Slave: Rx chỉ bật lái&lt;br/&gt;sau Turnaround Guard ≥ 25 µs khi Tx đã Hi-Z." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#1e293b;fontSize=10.5;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="376" y="240" width="288" height="94" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#b85450;fontColor=#1e293b;fontSize=12;strokeWidth=1.8;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="704" y="44" width="316" height="306" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="&lt;b&gt;(c) Xung đột Push-Pull (BỊ CẤM!)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#b91c1c;fontSize=11.5;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="704" y="44" width="316" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="&lt;b&gt;Tx GPIO (Core 0)&lt;/b&gt;&lt;br/&gt;Push-Pull HIGH&lt;br/&gt;P-MOS nối 3.3V" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#1e293b;fontSize=10.5;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="716" y="96" width="112" height="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="&lt;b&gt;Rx GPIO (Core 1)&lt;/b&gt;&lt;br/&gt;Push-Pull LOW&lt;br/&gt;N-MOS nối GND" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontColor=#1e293b;fontSize=10.5;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="896" y="96" width="112" height="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#dc2626;strokeWidth=2.6;fontColor=#dc2626;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="828" y="168" as="sourcePoint"/>
+            <mxPoint x="896" y="168" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="22" value="&lt;b&gt;NGẮN&lt;br/&gt;MẠCH!&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#dc2626;fontSize=10;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="829" y="118" width="66" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="23" value="Không có điện trở bảo vệ ngoài → BẮT BUỘC&lt;br/&gt;luôn tắt Output trước khi đầu kia bật lái!" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#cbd5e1;fontColor=#1e293b;fontSize=10.5;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="718" y="240" width="288" height="94" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

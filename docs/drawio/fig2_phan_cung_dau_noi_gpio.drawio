@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-23T11:20:00.000Z" agent="draw.io" version="24.7.17" type="device">
+  <diagram id="fig2" name="2. Đấu nối phần cứng &amp; Bank GPIO">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="430" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="&lt;b&gt;Đấu nối vật lý 02 dây trên ESP32-WROOM-32 &amp;amp; Tối ưu tách Bank thanh ghi GPIO (100% C thuần)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#1b365d;fontSize=14.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="10" y="8" width="1020" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1e293b;strokeColor=#0f172a;fontColor=#1e293b;fontSize=12;strokeWidth=2;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="125" y="50" width="240" height="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;ESP32-WROOM-32&lt;/b&gt;&lt;br/&gt;Dual-Core 240 MHz&lt;br/&gt;(Chung GND nội bộ)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#cbd5e1;strokeColor=#64748b;fontColor=#0f172a;fontSize=11.5;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="158" y="66" width="174" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="&lt;b&gt;USB&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#94a3b8;strokeColor=#475569;fontColor=#ffffff;fontSize=10.5;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="210" y="355" width="70" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="&lt;b&gt;GPIO 32 (TX_W0)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;align=left;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="138" y="178" width="160" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="&lt;b&gt;GPIO 33 (TX_W1)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;align=left;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="138" y="220" width="160" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="&lt;b&gt;GPIO 25 (RX_W0)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#2563eb;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;align=left;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="138" y="262" width="160" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="&lt;b&gt;GPIO 26 (RX_W1)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffe6cc;strokeColor=#d97706;fontColor=#0f172a;fontSize=11;strokeWidth=1.5;align=left;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="138" y="304" width="160" height="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="W0" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#2563eb;strokeWidth=3.0;fontColor=#2563eb;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="138" y="193" as="sourcePoint"/>
+            <mxPoint x="138" y="277" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="78" y="193"/>
+              <mxPoint x="78" y="277"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="11" value="W1" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#d97706;strokeWidth=3.0;fontColor=#d97706;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="138" y="235" as="sourcePoint"/>
+            <mxPoint x="138" y="319" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="30" y="235"/>
+              <mxPoint x="30" y="319"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="12" value="&lt;i&gt;4 chân nằm liền kề trên cùng 1 hàng header DevKit&lt;br/&gt;Chỉ nối đúng 2 sợi dây ngoài, 0 điện trở/tụ/IC&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#475569;fontSize=11;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="85" y="388" width="320" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#6c8ebf;fontColor=#1e293b;fontSize=12;strokeWidth=1.8;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="430" y="56" width="585" height="146" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="&lt;b&gt;Core 0 (Tx Task) → Bank thanh ghi riêng: GPIO_OUT1_REG (GPIO 32..39)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#1d4ed8;fontSize=12.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="440" y="64" width="565" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="• &lt;b&gt;GPIO 32 = bit 0, GPIO 33 = bit 1&lt;/b&gt; → Ghi đồng thời 2 dây bằng 1 lệnh C thuần:&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;code&gt;*(volatile uint32_t *)GPIO_OUT1_REG = sym;&lt;/code&gt; (0 dịch bit, 0 lệch pha)&lt;br/&gt;• Tách biệt hoàn toàn khỏi bank GPIO 0..31 (UART/Flash) → không xung đột đa nhân.&lt;br/&gt;• Nhanh gấp ~10 lần hàm thư viện &lt;code&gt;gpio_set_level()&lt;/code&gt;." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#1e293b;fontSize=11.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="442" y="92" width="560" height="102" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdfa;strokeColor=#0e8088;fontColor=#1e293b;fontSize=12;strokeWidth=1.8;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="430" y="226" width="585" height="152" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="&lt;b&gt;Core 1 (Rx Task) → Bank thanh ghi: GPIO_IN_REG (GPIO 0..31)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontColor=#0e7490;fontSize=12.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="440" y="234" width="565" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="• &lt;b&gt;GPIO 25, 26 nằm liền kề&lt;/b&gt; → Đọc đồng thời 2 bit chỉ bằng 1 câu lệnh C chuẩn:&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;code&gt;sym = (*(volatile uint32_t *)GPIO_IN_REG &amp;gt;&amp;gt; 25) &amp;amp; 0x3U;&lt;/code&gt;&lt;br/&gt;• Khi Rx trả ACK ngược lại, dùng thanh ghi nguyên tử &lt;code&gt;GPIO_OUT_W1TS/W1TC&lt;/code&gt;.&lt;br/&gt;• Đạt tốc độ thô &lt;b&gt;10 Mbps&lt;/b&gt; ổn định mà không cần dùng Inline Assembly." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#1e293b;fontSize=11.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="442" y="262" width="560" height="108" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#2563eb;strokeWidth=2.2;fontColor=#2563eb;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="365" y="193" as="sourcePoint"/>
+            <mxPoint x="430" y="130" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#0e7490;strokeWidth=2.2;fontColor=#0e7490;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="365" y="285" as="sourcePoint"/>
+            <mxPoint x="430" y="300" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

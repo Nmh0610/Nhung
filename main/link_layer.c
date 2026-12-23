@@ -474,6 +474,7 @@ static esp_err_t tx_deliver_message(const uint8_t *data, size_t total_len, uint3
     bool    first_frag      = true;
     bool    pending_unacked = false;
     uint16_t pending_seq    = 0;
+    uint16_t pending_chunk  = 0;
 
     do {
         if (now_ms() >= deadline_ms) {
@@ -489,17 +490,17 @@ static esp_err_t tx_deliver_message(const uint8_t *data, size_t total_len, uint3
             }
         }
 
-        const phy_profile_t *cur_p = link_get_profile(s_tx.active_profile);
-        size_t   remaining = total_len - offset;
-        uint16_t chunk     = (remaining > cur_p->max_payload) ? cur_p->max_payload : (uint16_t)remaining;
-
-        /* Neu ket noi vua phuc hoi va Rx da nhan khung truoc do -> bo qua phan da nhan */
+        /* Neu ket noi vua phuc hoi va Rx da nhan khung truoc do -> bo qua dung so byte da gui */
         if (pending_unacked && s_tx.tx_seq == (uint16_t)(pending_seq + 1U)) {
-            offset          += chunk;
+            offset          += pending_chunk;
             first_frag       = false;
             pending_unacked  = false;
             continue;
         }
+
+        const phy_profile_t *cur_p = link_get_profile(s_tx.active_profile);
+        size_t   remaining = total_len - offset;
+        uint16_t chunk     = (remaining > cur_p->max_payload) ? cur_p->max_payload : (uint16_t)remaining;
 
         uint8_t flags = 0;
         if (first_frag)                 flags |= FRAME_FLAG_MSG_START;
@@ -508,8 +509,10 @@ static esp_err_t tx_deliver_message(const uint8_t *data, size_t total_len, uint3
         uint16_t this_seq = s_tx.tx_seq;
         pending_unacked   = true;
         pending_seq       = this_seq;
+        pending_chunk     = chunk;
 
         bool acked = false;
+        bool ever_timed_out = false;
         uint32_t retries = 0;
 
         while (!acked) {
@@ -523,7 +526,7 @@ static esp_err_t tx_deliver_message(const uint8_t *data, size_t total_len, uint3
             cur_p = link_get_profile(s_tx.active_profile);
             const phy_profile_t *ack_p = link_get_profile(cur_p->ack_profile_id);
             if (chunk > cur_p->max_payload) {
-                break; /* Cat lai khung nho hon neu vua ha bac toc do */
+                break; /* Cat lai khung nho hon neu vua ha bac toc do (chi xay ra khi chua ever_timed_out) */
             }
 
             s_tx.stats.frames_sent++;
@@ -562,14 +565,21 @@ static esp_err_t tx_deliver_message(const uint8_t *data, size_t total_len, uint3
                 s_tx.stats.nacks_received++;
                 retries++;
                 if (retries >= 3U && s_tx.active_profile < LINK_PROFILE_BASE) {
-                    tx_try_step_down();
-                    if (s_tx.state != LINK_STATE_CONNECTED) break;
-                    retries = 0;
+                    const phy_profile_t *next_p = link_get_profile((uint8_t)(s_tx.active_profile + 1U));
+                    if (!ever_timed_out || chunk <= next_p->max_payload) {
+                        tx_try_step_down();
+                        if (s_tx.state != LINK_STATE_CONNECTED) break;
+                        retries = 0;
+                    } else {
+                        tx_drop_to_search("NACK step-down after timeout across shrink");
+                        break;
+                    }
                 } else if (retries >= LINK_TX_MAX_RETRIES_FRAME) {
                     tx_drop_to_search("excessive NACKs");
                     break;
                 }
             } else {
+                ever_timed_out = true;
                 s_tx.stats.ack_timeouts++;
                 s_tx.consec_ack_timeouts++;
                 retries++;
@@ -580,8 +590,15 @@ static esp_err_t tx_deliver_message(const uint8_t *data, size_t total_len, uint3
                     break;
                 }
                 if (retries >= 2U && s_tx.active_profile < LINK_PROFILE_BASE) {
-                    tx_try_step_down();
-                    if (s_tx.state != LINK_STATE_CONNECTED) break;
+                    const phy_profile_t *next_p = link_get_profile((uint8_t)(s_tx.active_profile + 1U));
+                    if (chunk <= next_p->max_payload) {
+                        tx_try_step_down();
+                        if (s_tx.state != LINK_STATE_CONNECTED) break;
+                    } else {
+                        /* Khong cat nho chunk khi chua biet Rx da nhan khung cu hay chua -> dong bo lai seq */
+                        tx_drop_to_search("ACK timeout across payload shrink");
+                        break;
+                    }
                 } else {
                     delay_us_exact(300);
                 }

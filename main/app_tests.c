@@ -34,6 +34,8 @@ static struct {
     bool              in_msg;
 
     uint32_t          expected_block_id;
+    uint32_t          stream_rx_bid;
+    bool              stream_magic_ok;
     size_t            stream_cur_offset;
     uint32_t          stream_cur_lfsr;
     uint8_t           stream_hdr_buf[8];
@@ -99,6 +101,8 @@ static void on_rx_fragment(const uint8_t *data, size_t len,
     if (is_msg_start) {
         s_vfy.stream_cur_offset = 0;
         s_vfy.stream_block_bad  = false;
+        s_vfy.stream_magic_ok   = false;
+        s_vfy.stream_rx_bid     = 0;
     }
 
     size_t i = 0;
@@ -109,7 +113,9 @@ static void on_rx_fragment(const uint8_t *data, size_t len,
             uint32_t magic = 0, bid = 0;
             memcpy(&magic, s_vfy.stream_hdr_buf, 4);
             memcpy(&bid, s_vfy.stream_hdr_buf + 4, 4);
-            if (magic != STREAM_MAGIC || bid != s_vfy.expected_block_id) {
+            s_vfy.stream_magic_ok = (magic == STREAM_MAGIC);
+            s_vfy.stream_rx_bid   = bid;
+            if (!s_vfy.stream_magic_ok || bid != s_vfy.expected_block_id) {
                 s_vfy.stream_block_bad = true;
             }
             uint32_t st = bid * 2654435761UL ^ 0xA55A1357UL;
@@ -138,8 +144,15 @@ static void on_rx_fragment(const uint8_t *data, size_t len,
             s_vfy.expected_block_id++;
         } else {
             s_vfy.stream_blocks_bad++;
-            ESP_LOGE(TAG, "Stream block verify FAIL! expected_id=%lu len=%u",
-                     (unsigned long)s_vfy.expected_block_id, (unsigned)s_vfy.stream_cur_offset);
+            ESP_LOGE(TAG, "Stream block verify FAIL! expected_id=%lu rx_id=%lu len=%u",
+                     (unsigned long)s_vfy.expected_block_id,
+                     (unsigned long)s_vfy.stream_rx_bid,
+                     (unsigned)s_vfy.stream_cur_offset);
+            if (s_vfy.stream_magic_ok && s_vfy.stream_rx_bid >= s_vfy.expected_block_id) {
+                s_vfy.expected_block_id = s_vfy.stream_rx_bid + 1U;
+            } else {
+                s_vfy.expected_block_id++;
+            }
         }
     }
 }

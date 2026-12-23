@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-23T11:20:00.000Z" agent="draw.io" version="24.7.17" type="device">
+  <diagram id="fig9" name="9. Kiến trúc 5 Module &amp; Kịch bản kiểm thử">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="&lt;b&gt;Kiến trúc phần mềm 5 Module độc lập (20% mỗi thành viên — Contract-First) &amp;amp; Quy trình kiểm thử&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#1b365d;fontSize=14;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="10" y="8" width="1020" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#6c8ebf;fontColor=#1e293b;fontSize=12;strokeWidth=1.8;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="20" y="48" width="186" height="206" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;Module 1 (20%)&lt;br/&gt;Nguyễn Minh Hiếu&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1d4ed8;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="20" y="48" width="186" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="&lt;b&gt;protocol_config.h&lt;br/&gt;phy_fast_io.h/.c&lt;br/&gt;sdkconfig.defaults&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Thanh ghi GPIO thuần C,&lt;br/&gt;CCOUNT, 6 Profile" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;fontColor=#1e293b;fontSize=10.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="26" y="100" width="174" height="148" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=2.0;fontColor=#475569;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="206" y="152" as="sourcePoint"/>
+            <mxPoint x="222" y="152" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="7" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#0e8088;fontColor=#1e293b;fontSize=12;strokeWidth=1.8;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="222" y="48" width="186" height="206" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="&lt;b&gt;Module 2 (20%)&lt;br/&gt;Nguyễn Minh Hưng&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d0f0ec;strokeColor=#0e8088;fontColor=#0e7490;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="222" y="48" width="186" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="&lt;b&gt;phy_layer.h/.c&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;br/&gt;Preamble+SFD, lấy mẫu&lt;br/&gt;50%, MAJ3, DIFF_MAJ5,&lt;br/&gt;lọc nhiễu 3 mẫu dây dài" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;fontColor=#1e293b;fontSize=10.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="228" y="100" width="174" height="148" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=2.0;fontColor=#475569;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="408" y="152" as="sourcePoint"/>
+            <mxPoint x="424" y="152" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="11" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#d6b656;fontColor=#1e293b;fontSize=12;strokeWidth=1.8;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="424" y="48" width="186" height="206" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="&lt;b&gt;Module 3 (20%)&lt;br/&gt;Lâm Thế Anh Phúc&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#b45309;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="424" y="48" width="186" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="&lt;b&gt;framing.h/.c&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;br/&gt;Header 10 B, CRC-8 tức&lt;br/&gt;thì, XOR Scrambler,&lt;br/&gt;CRC-32 chuẩn IEEE" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;fontColor=#1e293b;fontSize=10.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="430" y="100" width="174" height="148" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=2.0;fontColor=#475569;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="610" y="152" as="sourcePoint"/>
+            <mxPoint x="626" y="152" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="15" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#9673a6;fontColor=#1e293b;fontSize=12;strokeWidth=1.8;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="626" y="48" width="186" height="206" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="&lt;b&gt;Module 4 (20%)&lt;br/&gt;Bùi Minh Nghĩa&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#6d28d9;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="626" y="48" width="186" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="&lt;b&gt;link_layer.h/.c&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;&lt;br/&gt;Cách ly s_tx/s_rx, FSM,&lt;br/&gt;Training vòng for, ARQ,&lt;br/&gt;Step-Down, Hot-Plug" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;fontColor=#1e293b;fontSize=10.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="632" y="100" width="174" height="148" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#475569;strokeWidth=2.0;fontColor=#475569;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="812" y="152" as="sourcePoint"/>
+            <mxPoint x="828" y="152" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="19" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#82b366;fontColor=#1e293b;fontSize=12;strokeWidth=1.8;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="828" y="48" width="186" height="206" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" value="&lt;b&gt;Module 5 (20%)&lt;br/&gt;Nguyễn Như Huy&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#15803d;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="828" y="48" width="186" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" value="&lt;b&gt;main.c, app_tests.h/.c&lt;br/&gt;CMakeLists, Kconfig&lt;/b&gt;&lt;br/&gt;&lt;br/&gt;Tích hợp hệ thống,&lt;br/&gt;Test 1/2/3, Goodput" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=top;whiteSpace=wrap;fontColor=#1e293b;fontSize=10.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="834" y="100" width="174" height="148" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#cbd5e1;strokeWidth=1.2;fontColor=#cbd5e1;fontSize=11;fontFamily=Helvetica;fontStyle=1;dashed=1;dashPattern=6 4;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="274" as="sourcePoint"/>
+            <mxPoint x="1014" y="274" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="23" value="&lt;b&gt;Chu trình kiểm thử tự động trong app_tests.c ngay sau khi nạp code (idf.py -p COM3 flash monitor)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#1b365d;fontSize=13;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="10" y="282" width="1020" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="24" value="&lt;b&gt;Bước 0: Auto-Training&lt;/b&gt;&lt;br/&gt;Bắt tay ở P5_25K_BASE&lt;br/&gt;Dò vòng for P0 → P4&lt;br/&gt;Chốt tốc độ tối ưu" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontColor=#1e293b;fontSize=11;strokeWidth=1.7;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="20" y="318" width="218" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="25" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#1b365d;strokeWidth=2.2;fontColor=#1b365d;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="238" y="377" as="sourcePoint"/>
+            <mxPoint x="274" y="377" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="26" value="&lt;b&gt;TEST 1: Toàn vẹn (10 mẫu)&lt;/b&gt;&lt;br/&gt;0 B, 1 B, 0xA55A, 17 B,&lt;br/&gt;256 B, 1 KB 00/FF, 32 KB&lt;br/&gt;&lt;b&gt;→ Phải đạt 10/10 PASSED&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1e293b;fontSize=11;strokeWidth=1.7;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="274" y="318" width="224" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="27" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#1b365d;strokeWidth=2.2;fontColor=#1b365d;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="498" y="377" as="sourcePoint"/>
+            <mxPoint x="534" y="377" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="28" value="&lt;b&gt;TEST 2: Đo Goodput (5 s)&lt;/b&gt;&lt;br/&gt;Truyền khối PRBS 32 KB&lt;br/&gt;So từng bit ở Core 1&lt;br/&gt;&lt;b&gt;→ Goodput = (Byte×8)/s&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d0f0ec;strokeColor=#0e8088;fontColor=#1e293b;fontSize=11;strokeWidth=1.7;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="534" y="318" width="224" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="29" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#1b365d;strokeWidth=2.2;fontColor=#1b365d;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="758" y="377" as="sourcePoint"/>
+            <mxPoint x="794" y="377" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="30" value="&lt;b&gt;TEST 3: Live &amp;amp; Hot-Plug&lt;/b&gt;&lt;br/&gt;In log [LIVE] mỗi 2 giây&lt;br/&gt;Thử rút dây / đổi dây dài&lt;br/&gt;&lt;b&gt;→ Tự hồi phục, bad = 0&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#1e293b;fontSize=11;strokeWidth=1.7;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="794" y="318" width="220" height="118" as="geometry"/>
+        </mxCell>
+        <mxCell id="31" value="&lt;b&gt;Ghi chú bảo vệ:&lt;/b&gt; Toàn bộ 11 sơ đồ kỹ thuật đều có file nguồn gốc &lt;code&gt;.drawio&lt;/code&gt; trong thư mục &lt;code&gt;docs/drawio/&lt;/code&gt; — mở và chỉnh sửa trực tiếp trên app.diagrams.net." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#94a3b8;fontColor=#334155;fontSize=11;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="20" y="452" width="994" height="34" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

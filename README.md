@@ -2,8 +2,12 @@
 
 Giao diện truyền thông 2 dây thích nghi giữa **Tx Task (Core 0)** và **Rx Task (Core 1)** trên cùng một bo mạch **ESP32-WROOM-32**, lập trình trên **ESP-IDF** bằng **100% mã nguồn C thuần** (truy cập trực tiếp thanh ghi GPIO + bộ đếm `CCOUNT`, **không sử dụng Inline Assembly**, không dùng UART/SPI/I2C/I2S/RMT hay bất kỳ linh kiện điện tử ngoài nào).
 
-- Tài liệu thiết kế kỹ thuật (Markdown): [docs/DESIGN.md](docs/DESIGN.md)
-- Tài liệu giải thích chi tiết giao thức cho nhóm (Word, hình 300 DPI): [docs/Bao_Cao_Chi_Tiet_Giao_Thuc_Adaptive_2Wire_ESP32.docx](docs/Bao_Cao_Chi_Tiet_Giao_Thuc_Adaptive_2Wire_ESP32.docx)
+- **Sản phẩm 1 — Hướng dẫn triển khai & đo dây dài Cat5e**: [docs/HUONG_DAN_TRIEN_KHAI.md](docs/HUONG_DAN_TRIEN_KHAI.md)
+- **Sản phẩm 2 — Tài liệu mô tả thiết kế giao thức và cơ chế thích nghi (Word, kèm 9 hình Draw.io)**: [docs/Tai_Lieu_Mo_Ta_Thiet_Ke_Giao_Thuc_Va_Co_Che_Thich_Nghi.docx](docs/Tai_Lieu_Mo_Ta_Thiet_Ke_Giao_Thuc_Va_Co_Che_Thich_Nghi.docx) *(bản tóm tắt Markdown: [docs/DESIGN.md](docs/DESIGN.md))*
+- **Sản phẩm 3 — Báo cáo kết quả thực nghiệm chuẩn HUST (Word, tính chính xác, Goodput theo độ dài dây & phân tích ảnh hưởng)**: [docs/Bao_Cao_Ket_Qua_Thuc_Nghiem_HUST.docx](docs/Bao_Cao_Ket_Qua_Thuc_Nghiem_HUST.docx)
+- **Sản phẩm 4 — Kịch bản Demo trực tiếp & 25 câu hỏi bảo vệ vấn đáp (Word)**: [docs/Kich_Ban_Demo_Va_Bao_Ve_Truc_Tiep.docx](docs/Kich_Ban_Demo_Va_Bao_Ve_Truc_Tiep.docx)
+- **Tài liệu giải thích nội bộ cho nhóm (Word)**: [docs/Bao_Cao_Chi_Tiet_Giao_Thuc_Adaptive_2Wire_ESP32.docx](docs/Bao_Cao_Chi_Tiet_Giao_Thuc_Adaptive_2Wire_ESP32.docx)
+- **11 sơ đồ nguồn Draw.io (mở trực tiếp trên app.diagrams.net)**: [docs/drawio/All_Diagrams_Adaptive_2Wire_ESP32.drawio](docs/drawio/All_Diagrams_Adaptive_2Wire_ESP32.drawio)
 
 ## 1. Điểm Nổi Bật Của Phiên Bản Tinh Gọn (Pure-C)
 
@@ -51,9 +55,9 @@ Dự án tuân thủ mô hình **Contract-First** (chốt tệp giao diện `.h`
 
 | STT | Thành viên | Module phụ trách | Tệp mã nguồn sở hữu | Phần báo cáo & Hình vẽ | Đóng góp |
 |---:|---|---|---|---|---:|
-| 1 | **Nguyễn Minh Hiếu** | PHY Fast I/O & 6-Profile Table (C thuần) | `main/phy_fast_io.h`, `main/phy_fast_io.c`, `main/protocol_config.h`, `sdkconfig.defaults` | Chương 1, 3, Tối ưu thanh ghi, Hình 2 & 8 | **20%** |
-| 2 | **Nguyễn Minh Hưng** | PHY Preamble, Sync & Long-Wire Filters | `main/phy_layer.h`, `main/phy_layer.c` | Chương 4, 5, 3 chế độ lấy mẫu, Hình 3 & 4 | **20%** |
-| 3 | **Lâm Thế Anh Phúc** | Framing, CRC-8, IEEE CRC-32 & Scrambler | `main/framing.h`, `main/framing.c` | Chương 6, 7 (Ví dụ `"HUST"`), Hình 5, 6 & 9 | **20%** |
-| 4 | **Bùi Minh Nghĩa** | Dual-Core Adaptive Link Layer (SAR/ARQ/FSM) | `main/link_layer.h`, `main/link_layer.c` | Chương 2, 8 (FSM, Training, Hot-Plug, WDT), Hình 1 & 7 | **20%** |
-| 5 | **Nguyễn Như Huy** | System Integration & Verification Suite | `main/main.c`, `main/app_tests.h`, `main/app_tests.c`, `CMakeLists.txt`, `main/CMakeLists.txt`, `main/Kconfig.projbuild`, `README.md` | Chương 9, 10 (Đo Goodput, Độ dài dây & Kết luận), Hình 10 | **20%** |
-| | **Tổng cộng (5 TV)** | **5 Module độc lập (100% C thuần)** | **100% mã nguồn dự án** | **Toàn bộ tài liệu & hình vẽ tự thiết kế** | **100%** |
+| 1 | **Nguyễn Minh Hiếu** | PHY Fast I/O & 6-Profile Table (C thuần) | `main/phy_fast_io.h`, `main/phy_fast_io.c`, `main/protocol_config.h`, `sdkconfig.defaults` | Tài liệu TK (Phần 3); Báo cáo TN (1.2, 4.2), Hình 1.1 | **20%** |
+| 2 | **Nguyễn Minh Hưng** | PHY Preamble, Sync & Long-Wire Filters | `main/phy_layer.h`, `main/phy_layer.c` | Tài liệu TK (Phần 4); Báo cáo TN (3.1, 4.1) | **20%** |
+| 3 | **Lâm Thế Anh Phúc** | Framing, CRC-8, IEEE CRC-32 & Scrambler | `main/framing.h`, `main/framing.c` | Tài liệu TK (Phần 5 — `"HUST"`); Báo cáo TN (2.1, 2.2) | **20%** |
+| 4 | **Bùi Minh Nghĩa** | Dual-Core Adaptive Link Layer (SAR/ARQ/FSM) | `main/link_layer.h`, `main/link_layer.c` | Tài liệu TK (Phần 2, 6); Báo cáo TN (2.3, 3.3, 4.3) | **20%** |
+| 5 | **Nguyễn Như Huy** | System Integration & Verification Suite | `main/main.c`, `main/app_tests.h`, `main/app_tests.c`, `CMakeLists.txt`, `main/CMakeLists.txt`, `main/Kconfig.projbuild`, `README.md`, `docs/HUONG_DAN_TRIEN_KHAI.md` | Tài liệu TK (Phần 1, 7); Báo cáo TN (Mở đầu, 1.1, 1.3–1.4, 3.2, Ch. 5), Hình 1.2, 1.3, 3.1 | **20%** |
+| | **Tổng cộng (5 TV)** | **5 Module độc lập (100% C thuần)** | **100% mã nguồn dự án** | **Đủ 4 sản phẩm nộp + 11 sơ đồ Draw.io nguồn** | **100%** |

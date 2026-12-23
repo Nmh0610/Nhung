@@ -1,6 +1,10 @@
 # Thiết Kế Giao Diện Truyền Thông 2 Dây Thích Nghi Trên ESP32-WROOM-32 (Phiên Bản Tinh Gọn Thuần C)
 
+> **Bộ 9 sơ đồ Draw.io nguồn (mở và chỉnh sửa trực tiếp trên [app.diagrams.net](https://app.diagrams.net/))**: [`docs/drawio/All_Diagrams_Adaptive_2Wire_ESP32.drawio`](drawio/All_Diagrams_Adaptive_2Wire_ESP32.drawio)
+
 ## 1. Tổng Quan Kiến Trúc Hệ Thống
+
+![Kiến trúc hệ thống 2 nhân phân tầng 3 lớp](drawio/png/fig1_kien_truc_he_thong.png)
 
 Hệ thống triển khai ngăn xếp truyền thông 3 tầng (**PHY → Framing → Adaptive Link/ARQ**) chạy trên hai nhân CPU độc lập của cùng một bo mạch **ESP32-WROOM-32**, viết hoàn toàn bằng **C thuần** (không dùng Inline Assembly, không dùng UART/SPI/I2C/I2S/RMT, không thêm linh kiện ngoài):
 
@@ -38,6 +42,10 @@ Hệ thống triển khai ngăn xếp truyền thông 3 tầng (**PHY → Framin
 
 ## 2. Tối Ưu Phần Cứng Bằng C Thuần (Module 1 — `phy_fast_io.h/.c`)
 
+![Đấu nối phần cứng GPIO 32/33-25/26 và tách bank thanh ghi](drawio/png/fig2_phan_cung_dau_noi_gpio.png)
+
+![Nguyên lý điện học Push-Pull và Hi-Z Pull-Down](drawio/png/fig3_dien_hoc_pushpull_hiz.png)
+
 1. **Truy cập trực tiếp thanh ghi GPIO thay cho `gpio_set_level()`**:
    - Đưa 2 chân phát lên **`GPIO 32, 33`** vì chúng nằm gọn tại bit `0` và bit `1` của thanh ghi `GPIO_OUT1_REG` → ghi đồng thời 2 bit chỉ bằng 1 câu lệnh C chuẩn: `*(volatile uint32_t *)GPIO_OUT1_REG = sym;` (nhanh gấp ~10 lần hàm thư viện, 0 lệch pha giữa 2 dây).
    - Đưa 2 chân thu lên **`GPIO 25, 26`** nằm liền kề trong `GPIO_IN_REG` → đọc đồng thời 2 bit trong 1 lệnh: `(*(volatile uint32_t *)GPIO_IN_REG >> 25) & 0x3U`.
@@ -66,6 +74,14 @@ Hệ thống triển khai ngăn xếp truyền thông 3 tầng (**PHY → Framin
 
 ## 4. Đồng Bộ Khung, Framing & Toàn Vẹn Dữ Liệu (Module 2 & 3)
 
+![3 chế độ biểu diễn bit và lấy mẫu chống nhiễu](drawio/png/fig4_ma_hoa_bit_va_lay_mau.png)
+
+![Giản đồ thời gian Preamble + SFD, Header, Gap, Payload, Postamble, Guard và ACK](drawio/png/fig5_gian_do_preamble_sfd.png)
+
+![Cấu trúc khung 10 byte + XOR + CRC-32 IEEE và thang 6 Profile](drawio/png/fig6_cau_truc_khung_va_6_profile.png)
+
+![Ví dụ toàn trình truyền nhận chuỗi HUST](drawio/png/fig7_vi_du_truyen_HUST.png)
+
 ```text
 +---------------+------------+----------+--------------------+----------+-----------+
 | Preamble+SFD  | Header     | Hdr Gap  | Scrambled Payload  |  CRC-32  | Postamble |
@@ -81,6 +97,8 @@ Hệ thống triển khai ngăn xếp truyền thông 3 tầng (**PHY → Framin
 ---
 
 ## 5. Cơ Chế Tự Thích Nghi & Phục Hồi Nóng (Module 4 — `link_layer.h/.c`)
+
+![Máy trạng thái 3 bước SEARCH - TRAINING - CONNECTED và Hot-Plug](drawio/png/fig8_fsm_thich_nghi_va_hotplug.png)
 
 1. **Khởi tạo & Training (Vòng `for` đơn giản `P0 → P4`)**:
    - Hai bên luôn bắt tay `HELLO` / `HELLO_ACK` trên kênh gốc `P5_25K_BASE` (`25 kbps`).
