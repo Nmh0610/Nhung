@@ -33,7 +33,8 @@ typedef struct {
     uint32_t         w1ts1_lut[4];
     uint32_t         w1tc1_lut[4];
     gpio_drive_cap_t cur_drive;
-    portMUX_TYPE     mux;             /* Khoa ngat cuc bo khi phat/thu khung */
+    uint8_t          sample_phase_pct; /* Pha lay mau toi uu (%) trong chu ky symbol (mac dinh 50) */
+    portMUX_TYPE     mux;              /* Khoa ngat cuc bo khi phat/thu khung */
 } phy_port_t;
 
 /* Ham callback kiem tra Header 10 byte ngay trong khoang hdr_gap */

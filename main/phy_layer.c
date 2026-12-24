@@ -67,6 +67,30 @@ uint32_t tx_emit_preamble(const phy_port_t *p, uint32_t pre_h)
     port_write_2bit(p, 0);
     uint32_t t = esp_cpu_get_cycle_count() + pre_h;
 
+    if (p->fast_tx_out1) {
+        const uint32_t reg_out1 = GPIO_OUT1_REG;
+        /* 5 xung vuong huan luyen: xuat truc tiep khong tre lenh re nhanh (+0 chu ky) */
+        for (uint32_t i = 0; i < PREAMBLE_TRAIN_PULSES; i++) {
+            wait_until_cycle(t);
+            fast_write_reg(reg_out1, 3U);
+            t += pre_h;
+
+            wait_until_cycle(t);
+            fast_write_reg(reg_out1, 0U);
+            t += pre_h;
+        }
+
+        /* Xung SFD: 3*H len muc 11, 1*H xuong muc 00 */
+        wait_until_cycle(t);
+        fast_write_reg(reg_out1, 3U);
+        t += 3U * pre_h;
+
+        wait_until_cycle(t);
+        fast_write_reg(reg_out1, 0U);
+        t += pre_h;
+        return t;
+    }
+
     /* 5 xung vuong huan luyen: 1*H len muc 11, 1*H xuong muc 00 */
     for (uint32_t i = 0; i < PREAMBLE_TRAIN_PULSES; i++) {
         wait_until_cycle(t);
@@ -330,8 +354,21 @@ phy_status_t IRAM_ATTR phy_recv_frame(phy_port_t *port,
                                       phy_hdr_validator_fn validator,
                                       uint16_t *out_payload_len)
 {
-    int64_t deadline_us   = esp_timer_get_time() + (int64_t)timeout_us;
-    uint32_t half_sym_cyc = prof->sym_cycles / 2U; /* Luon lay mau tai tam 50% cua symbol */
+    int64_t deadline_us = esp_timer_get_time() + (int64_t)timeout_us;
+    uint8_t ph = (port->sample_phase_pct >= 20U && port->sample_phase_pct <= 80U)
+                     ? port->sample_phase_pct : 50U;
+    uint32_t half_sym_cyc = (prof->sym_cycles * ph) / 100U;
+    if (prof->mod == PHY_MOD_2BIT_MAJ3) {
+        uint32_t min_p = prof->sym_cycles / 5U + 20U;
+        uint32_t max_p = prof->sym_cycles - min_p;
+        if (half_sym_cyc < min_p) half_sym_cyc = min_p;
+        if (half_sym_cyc > max_p) half_sym_cyc = max_p;
+    } else if (prof->mod == PHY_MOD_DIFF_MAJ5) {
+        uint32_t min_p = (prof->sym_cycles / 8U) * 2U + 24U;
+        uint32_t max_p = prof->sym_cycles - min_p;
+        if (half_sym_cyc < min_p) half_sym_cyc = min_p;
+        if (half_sym_cyc > max_p) half_sym_cyc = max_p;
+    }
 
     if (out_payload_len) {
         *out_payload_len = 0;

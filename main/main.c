@@ -11,8 +11,8 @@ void app_main(void)
     esp_chip_info(&chip);
 
     ESP_LOGI(TAG, "==================================================================");
-    ESP_LOGI(TAG, "  ESP32-WROOM-32 Adaptive 2-Wire GPIO Link (Simplified Pure-C)");
-    ESP_LOGI(TAG, "  Cores: %d | CPU: %u MHz | Profiles: %u (10 Mbps -> 25 kbps)",
+    ESP_LOGI(TAG, "  ESP32-WROOM-32 Adaptive 2-Wire GPIO Link (A2W-Link)");
+    ESP_LOGI(TAG, "  Cores: %d | CPU: %u MHz | Profiles: %u (14.55 Mbps -> 25 kbps)",
              chip.cores, LINK_CPU_FREQ_MHZ, LINK_NUM_PROFILES);
     ESP_LOGI(TAG, "  Wiring (2 external signal wires only, shared board GND):");
     ESP_LOGI(TAG, "    Wire 0: GPIO %2d (Tx Core %d) <---> GPIO %2d (Rx Core %d)",

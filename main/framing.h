@@ -71,7 +71,7 @@ typedef struct __attribute__((packed)) {
 
 typedef struct __attribute__((packed)) {
     uint8_t  new_profile;      /* Bac toc do moi can chuyen sang */
-    uint8_t  reserved;
+    uint8_t  sample_phase_pct; /* Pha lay mau toi uu (%) chon sau Probe (42/50/58) */
 } payload_cfg_set_t;
 
 /* Khoi tao bang tra CRC-8 va CRC-32 chuan IEEE 802.3 (goi 1 lan khi boot) */

@@ -34,6 +34,7 @@ typedef struct {
     uint8_t         session_id;
     uint16_t        tx_seq;
     uint8_t         active_profile;
+    uint8_t         active_phase_pct;
 
     /* Theo doi tu thich nghi toc do */
     uint8_t         err_window[LINK_ADAPT_WIN_SIZE];
@@ -46,10 +47,10 @@ typedef struct {
     int64_t         last_tx_activity_ms;
     int64_t         last_yield_ms;
 
-    /* Bo dem cuc bo cua Core 0 */
-    uint8_t         wire_payload[LINK_MAX_PAYLOAD_BYTES + LINK_FRAME_CRC32_SIZE];
-    uint8_t         rx_ack_payload[64 + LINK_FRAME_CRC32_SIZE];
-    uint8_t         probe_buf[LINK_PROBE_PAYLOAD_BYTES];
+    /* Bo dem cuc bo cua Core 0 (can le 4 byte de XOR + CRC-32 xu ly theo tu 32-bit) */
+    uint8_t         wire_payload[LINK_MAX_PAYLOAD_BYTES + LINK_FRAME_CRC32_SIZE] __attribute__((aligned(4)));
+    uint8_t         rx_ack_payload[64 + LINK_FRAME_CRC32_SIZE] __attribute__((aligned(4)));
+    uint8_t         probe_buf[LINK_PROBE_PAYLOAD_BYTES] __attribute__((aligned(4)));
 
     QueueHandle_t   app_queue;
     link_tx_stats_t stats;
@@ -66,10 +67,10 @@ typedef struct {
     int64_t           last_yield_ms;
     bool              just_switched_cfg;
 
-    /* Bo dem cuc bo cua Core 1 */
-    uint8_t           rx_payload[LINK_MAX_PAYLOAD_BYTES + LINK_FRAME_CRC32_SIZE];
-    uint8_t           tx_ctrl_payload[64 + LINK_FRAME_CRC32_SIZE];
-    uint8_t           probe_expected[LINK_PROBE_PAYLOAD_BYTES];
+    /* Bo dem cuc bo cua Core 1 (can le 4 byte cho xu ly 32-bit) */
+    uint8_t           rx_payload[LINK_MAX_PAYLOAD_BYTES + LINK_FRAME_CRC32_SIZE] __attribute__((aligned(4)));
+    uint8_t           tx_ctrl_payload[64 + LINK_FRAME_CRC32_SIZE] __attribute__((aligned(4)));
+    uint8_t           probe_expected[LINK_PROBE_PAYLOAD_BYTES] __attribute__((aligned(4)));
 
     link_rx_frag_cb_t rx_cb;
     void             *rx_user_ctx;
@@ -181,15 +182,24 @@ static bool tx_send_and_recv_reply(const phy_profile_t *tx_prof,
     return true;
 }
 
+/* 3 diem pha quet do mo mat khi Probe: 40%, 50%, 60% chu ky symbol */
+static const uint8_t s_probe_phases[LINK_PROBE_NUM_FRAMES] = { 40U, 50U, 60U };
+
 /* ============================================================================
- * TX Do thu 1 bac toc do: Gui 3 khung mau 128B co CRC-32 va kiem tra ca 2 chieu
+ * TX Do thu 1 bac toc do: Gui 3 khung mau 256B quet 3 pha (35%, 50%, 65%)
+ *   - Chon pha lay mau nam giua vung an toan (42%, 50% hoac 58%)
+ *   - Yeu cau it nhat 2 diem pha lien tiep sach loi -> do mo mat >= 15%
  * ============================================================================ */
-static bool tx_probe_profile(uint8_t cand_profile)
+static bool tx_probe_profile(uint8_t cand_profile, uint8_t *out_best_phase)
 {
     const phy_profile_t *cur_prof  = link_get_profile(s_tx.active_profile);
     const phy_profile_t *cur_ack   = link_get_profile(cur_prof->ack_profile_id);
     const phy_profile_t *cand_prof = link_get_profile(cand_profile);
     const phy_profile_t *cand_ack  = link_get_profile(cand_prof->ack_profile_id);
+
+    if (out_best_phase) {
+        *out_best_phase = 50U;
+    }
 
     /* Buoc 1: Bao cho Rx chuan bi chuyen tam sang bac cand_profile */
     payload_probe_req_t req = {
@@ -214,51 +224,75 @@ static bool tx_probe_profile(uint8_t cand_profile)
         return false;
     }
 
-    /* Buoc 2: Cho 200 us de Rx san sang nghe tren cand_profile, roi gui 3 khung thu */
+    /* Buoc 2: Cho 200 us de Rx san sang, roi gui du 3 khung thu tai 3 pha 35/50/65% */
     delay_us_exact(200);
     uint16_t plen = (LINK_PROBE_PAYLOAD_BYTES <= cand_prof->max_payload)
                         ? LINK_PROBE_PAYLOAD_BYTES
                         : cand_prof->max_payload;
-    uint32_t rx_frame_wait_us = phy_calc_frame_time_us(cand_prof, plen) + 4500U;
+    uint32_t rx_frame_wait_us = phy_calc_frame_time_us(cand_prof, plen) + 8500U;
 
-    bool all_ok = true;
+    uint8_t pass_mask = 0;
     for (uint8_t k = 0; k < LINK_PROBE_NUM_FRAMES; k++) {
         bool ok = tx_send_and_recv_reply(cand_prof, cand_ack, FRAME_TYPE_PROBE_DATA, 0,
                                          (uint16_t)(k + 1U), s_tx.probe_buf, plen,
-                                         true, &ack_hdr, s_tx.rx_ack_payload, 0, 2000U);
-        if (!ok || ack_hdr.type != FRAME_TYPE_ACK) {
-            all_ok = false;
-            break;
+                                         true, &ack_hdr, s_tx.rx_ack_payload, 0, 0U);
+        if (ok && ack_hdr.type == FRAME_TYPE_ACK && ack_hdr.seq == (uint16_t)(k + 1U)) {
+            pass_mask |= (uint8_t)(1U << k);
+        } else if (!ok) {
+            /* Khung nay bi truot header/timeout -> doi ngan de Rx kip chuyen sang pha ke tiep */
+            delay_us_exact(400);
         }
     }
 
     phy_port_set_drive(&s_tx.port, cur_prof->default_drive);
     phy_port_release_bus(&s_tx.port);
 
-    if (all_ok) {
-        delay_us_exact(250); /* Cho Rx quay lai kenh cur_prof */
+    uint8_t best_ph = 50U;
+    bool passed = false;
+    if (pass_mask == 0x07U) {
+        passed  = true;
+        best_ph = 50U; /* Ca 3 pha 40/50/60% deu sach -> tam 50% */
+    } else if (pass_mask == 0x03U) {
+        passed  = true;
+        best_ph = 45U; /* Pha 40% va 50% sach -> tam 45% */
+    } else if (pass_mask == 0x06U) {
+        passed  = true;
+        best_ph = 55U; /* Pha 50% va 60% sach -> tam 55% */
+    }
+
+    if (out_best_phase) {
+        *out_best_phase = best_ph;
+    }
+
+    if (pass_mask == 0x07U) {
+        delay_us_exact(250);
     } else {
-        /* Neu that bai, doi du lau de Rx chac chan het timeout va quay ve cur_prof */
+        /* Doi vuot qua han timeout cua Rx (8500 us + du phong) de Rx chac chan ve cur_prof */
         delay_us_exact(rx_frame_wait_us + 2000U);
     }
 
 #if CONFIG_LINK_ENABLE_VERBOSE_TRACE
-    ESP_LOGI(TAG_TX, "  Probe %-12s -> %s", cand_prof->name, all_ok ? "PASS (3/3 OK)" : "FAIL");
+    if (passed) {
+        ESP_LOGI(TAG_TX, "  Probe %-12s -> PASS (mask=0x%02X, ph=%u%%)",
+                 cand_prof->name, pass_mask, best_ph);
+    } else {
+        ESP_LOGI(TAG_TX, "  Probe %-12s -> FAIL (mask=0x%02X)", cand_prof->name, pass_mask);
+    }
 #endif
-    return all_ok;
+    return passed;
 }
 
 /* ============================================================================
  * TX Dong bo chuyen sang bac toc do moi (CFG_SET + PING xac nhan)
  * ============================================================================ */
-static bool tx_commit_profile(uint8_t new_profile)
+static bool tx_commit_profile(uint8_t new_profile, uint8_t phase_pct)
 {
     const phy_profile_t *cur_prof = link_get_profile(s_tx.active_profile);
     const phy_profile_t *cur_ack  = link_get_profile(cur_prof->ack_profile_id);
 
     payload_cfg_set_t cfg = {
-        .new_profile = new_profile,
-        .reserved    = 0,
+        .new_profile      = new_profile,
+        .sample_phase_pct = phase_pct,
     };
 
     link_frame_hdr_t ack_hdr;
@@ -280,6 +314,7 @@ static bool tx_commit_profile(uint8_t new_profile)
 
     /* Chuyen sang bac moi va gui 1 goi PING xac nhan */
     s_tx.active_profile       = new_profile;
+    s_tx.active_phase_pct     = phase_pct;
     s_tx.stats.active_profile = new_profile;
     tx_reset_adapt_window();
 
@@ -302,7 +337,7 @@ static bool tx_commit_profile(uint8_t new_profile)
 }
 
 /* ============================================================================
- * TX Huan luyen tu dong (Training): Vong for don gian tu P0 nhanh -> P4 cham
+ * TX Huan luyen tu dong (Training): Vong for don gian tu P0 nhanh -> P8 cham
  * ============================================================================ */
 static bool tx_run_channel_training(void)
 {
@@ -310,17 +345,21 @@ static bool tx_run_channel_training(void)
     s_tx.stats.state = LINK_STATE_TRAINING;
 
     int64_t t0 = esp_timer_get_time();
-    ESP_LOGI(TAG_TX, "Starting channel training (testing P0..P4, fallback P5_25K_BASE)...");
+    ESP_LOGI(TAG_TX, "Starting channel training (testing P0..P%u, fallback %s)...",
+             (unsigned)(LINK_PROFILE_BASE - 1U), link_get_profile(LINK_PROFILE_BASE)->name);
 
-    uint8_t best_p = LINK_PROFILE_BASE;
+    uint8_t best_p  = LINK_PROFILE_BASE;
+    uint8_t best_ph = 50U;
     for (uint8_t p = LINK_PROFILE_FASTEST; p < LINK_PROFILE_BASE; p++) {
-        if (tx_probe_profile(p)) {
-            best_p = p;
-            break; /* Chon bac nhanh nhat dat 3/3 khung sach CRC */
+        uint8_t ph = 50U;
+        if (tx_probe_profile(p, &ph)) {
+            best_p  = p;
+            best_ph = ph;
+            break; /* Chon bac nhanh nhat dat >= 2 diem pha lien tiep sach loi */
         }
     }
 
-    if (!tx_commit_profile(best_p)) {
+    if (!tx_commit_profile(best_p, best_ph)) {
         ESP_LOGW(TAG_TX, "CFG_SET commit failed on %s; reverting to BASE.",
                  link_get_profile(best_p)->name);
         return false;
@@ -328,9 +367,9 @@ static bool tx_run_channel_training(void)
 
     int64_t elapsed_ms = (esp_timer_get_time() - t0) / 1000LL;
     const phy_profile_t *chosen = link_get_profile(best_p);
-    ESP_LOGI(TAG_TX, "Training done in %lld ms -> %s (raw %.2f Mbps, max_pl=%u B)",
+    ESP_LOGI(TAG_TX, "Training done in %lld ms -> %s (raw %.2f Mbps, max_pl=%u B, ph=%u%%)",
              (long long)elapsed_ms, chosen->name,
-             (double)chosen->raw_bps / 1e6, chosen->max_payload);
+             (double)chosen->raw_bps / 1e6, chosen->max_payload, best_ph);
 
     s_tx.state               = LINK_STATE_CONNECTED;
     s_tx.stats.state         = LINK_STATE_CONNECTED;
@@ -350,6 +389,8 @@ static void tx_drop_to_search(const char *reason)
     s_tx.state                = LINK_STATE_SEARCH;
     s_tx.stats.state          = LINK_STATE_SEARCH;
     s_tx.active_profile       = LINK_PROFILE_BASE;
+    s_tx.active_phase_pct     = 50U;
+    s_tx.active_phase_pct     = 50U;
     s_tx.stats.active_profile = LINK_PROFILE_BASE;
     s_tx.consec_ack_timeouts  = 0;
     phy_port_set_drive(&s_tx.port, link_get_profile(LINK_PROFILE_BASE)->default_drive);
@@ -368,13 +409,13 @@ static void tx_try_step_down(void)
     uint8_t next_p = (uint8_t)(s_tx.active_profile + 1U);
     ESP_LOGW(TAG_TX, "High error rate -> stepping down to %s", link_get_profile(next_p)->name);
 
-    if (tx_commit_profile(next_p)) {
+    if (tx_commit_profile(next_p, 50U)) {
         s_tx.stats.profile_stepdowns++;
         int64_t t = now_ms();
-        /* Gian thoi gian thu len lai (3s -> 6s -> 12s -> 24s) de tranh dao dong */
-        if (s_tx.last_upgrade_ms != 0 && (t - s_tx.last_upgrade_ms) < 5000LL) {
+        /* Gian thoi gian thu len lai (5s -> 10s -> 20s -> 30s) de tranh dao dong */
+        if (s_tx.last_upgrade_ms != 0 && (t - s_tx.last_upgrade_ms) < 15000LL) {
             uint32_t next_iv = s_tx.probeup_interval_ms * 2U;
-            if (next_iv > 24000U) next_iv = 24000U;
+            if (next_iv > 30000U) next_iv = 30000U;
             s_tx.probeup_interval_ms = next_iv;
         } else {
             s_tx.probeup_interval_ms = LINK_PROBEUP_MIN_INTERVAL_MS;
@@ -398,9 +439,11 @@ static void tx_maybe_probe_up(void)
 
     s_tx.last_probeup_ms = t;
     uint8_t faster_p = (uint8_t)(s_tx.active_profile - 1U);
-    if (tx_probe_profile(faster_p)) {
-        ESP_LOGI(TAG_TX, "Channel improved -> upgrading to %s", link_get_profile(faster_p)->name);
-        if (tx_commit_profile(faster_p)) {
+    uint8_t best_ph  = 50U;
+    if (tx_probe_profile(faster_p, &best_ph)) {
+        ESP_LOGI(TAG_TX, "Channel improved -> upgrading to %s (ph=%u%%)",
+                 link_get_profile(faster_p)->name, best_ph);
+        if (tx_commit_profile(faster_p, best_ph)) {
             s_tx.stats.profile_upgrades++;
             s_tx.last_upgrade_ms = now_ms();
         } else {
@@ -409,7 +452,7 @@ static void tx_maybe_probe_up(void)
     } else {
         s_tx.consec_clean_frames = 0;
         uint32_t next_iv = s_tx.probeup_interval_ms * 2U;
-        if (next_iv > 15000U) next_iv = 15000U;
+        if (next_iv > 30000U) next_iv = 30000U;
         s_tx.probeup_interval_ms = next_iv;
     }
 }
@@ -699,27 +742,35 @@ static void rx_handle_probe_req(const link_frame_hdr_t *hdr,
     uint16_t plen = (LINK_PROBE_PAYLOAD_BYTES <= cand_prof->max_payload)
                         ? LINK_PROBE_PAYLOAD_BYTES
                         : cand_prof->max_payload;
-    uint32_t wait_us = phy_calc_frame_time_us(cand_prof, plen) + 4500U;
+    uint32_t wait_us = phy_calc_frame_time_us(cand_prof, plen) + 8500U;
+    uint8_t saved_phase = s_rx.port.sample_phase_pct;
 
-    for (uint8_t k = 0; k < req->num_frames; k++) {
+    uint8_t nframes = (req->num_frames <= LINK_PROBE_NUM_FRAMES) ? req->num_frames : LINK_PROBE_NUM_FRAMES;
+    for (uint8_t k = 0; k < nframes; k++) {
+        s_rx.port.sample_phase_pct = s_probe_phases[k];
         link_frame_hdr_t phdr;
         uint16_t rlen = 0;
         phy_status_t st = phy_recv_frame(&s_rx.port, cand_prof, wait_us,
                                          (uint8_t *)&phdr, s_rx.rx_payload, plen,
                                          framing_validate_hdr_iram, &rlen);
-        if (st == PHY_OK && phdr.type == FRAME_TYPE_PROBE_DATA && rlen == plen &&
+        if (st == PHY_OK && phdr.type == FRAME_TYPE_PROBE_DATA &&
+            phdr.seq == (uint16_t)(k + 1U) && rlen == plen &&
             framing_verify_and_extract_payload(s_rx.rx_payload, rlen, phdr.seq, true) &&
             memcmp(s_rx.rx_payload, s_rx.probe_expected, plen) == 0) {
             rx_send_reply(cand_prof, cand_ack, FRAME_TYPE_ACK, ACK_FLAG_OK,
                           phdr.seq, phdr.session_id, NULL, 0);
+        } else if (st == PHY_OK && phdr.type == FRAME_TYPE_PROBE_DATA) {
+            /* Header dung nhung payload/seq sai -> bao NACK ngay de Tx gui tiep pha sau */
+            rx_send_reply(cand_prof, cand_ack, FRAME_TYPE_NACK, NACK_FLAG_CRC_ERR,
+                          phdr.seq, phdr.session_id, NULL, 0);
+        } else if (st == PHY_ERR_HDR_CRC) {
+            /* Cho Tx gui het phan than khung loi truoc khi chuyen pha ke tiep */
+            delay_us_exact(phy_calc_frame_time_us(cand_prof, plen) + 400U);
         } else {
-            if (st == PHY_ERR_HDR_CRC) {
-                /* Cho Tx gui het phan than khung loi truoc khi quay ve cur_prof */
-                delay_us_exact(phy_calc_frame_time_us(cand_prof, plen) + 500U);
-            }
-            break;
+            break; /* Timeout han -> thoat cua so Probe */
         }
     }
+    s_rx.port.sample_phase_pct = saved_phase;
     s_rx.last_valid_rx_ms = now_ms();
 }
 
@@ -730,11 +781,12 @@ static void rx_drop_to_search(const char *reason)
         ESP_LOGW(TAG_RX, "RX LINK TIMEOUT (%s) -> reverting to SEARCH on %s",
                  reason, link_get_profile(LINK_PROFILE_BASE)->name);
     }
-    s_rx.state                = LINK_STATE_SEARCH;
-    s_rx.stats.state          = LINK_STATE_SEARCH;
-    s_rx.active_profile       = LINK_PROFILE_BASE;
-    s_rx.stats.active_profile = LINK_PROFILE_BASE;
-    s_rx.just_switched_cfg    = false;
+    s_rx.state                 = LINK_STATE_SEARCH;
+    s_rx.stats.state           = LINK_STATE_SEARCH;
+    s_rx.active_profile        = LINK_PROFILE_BASE;
+    s_rx.stats.active_profile  = LINK_PROFILE_BASE;
+    s_rx.port.sample_phase_pct = 50U;
+    s_rx.just_switched_cfg     = false;
     phy_port_release_bus(&s_rx.port);
 }
 
@@ -808,10 +860,11 @@ static void link_rx_task(void *arg)
                             s_rx.session_id    = hdr.session_id;
                             s_rx.expected_seq  = hello.tx_seq;
                         }
-                        s_rx.state                = LINK_STATE_TRAINING;
-                        s_rx.stats.state          = LINK_STATE_TRAINING;
-                        s_rx.active_profile       = LINK_PROFILE_BASE;
-                        s_rx.stats.active_profile = LINK_PROFILE_BASE;
+                        s_rx.state                 = LINK_STATE_TRAINING;
+                        s_rx.stats.state           = LINK_STATE_TRAINING;
+                        s_rx.active_profile        = LINK_PROFILE_BASE;
+                        s_rx.stats.active_profile  = LINK_PROFILE_BASE;
+                        s_rx.port.sample_phase_pct = 50U;
 
                         payload_hello_ack_t hack = {
                             .proto_ver       = LINK_PROTO_VERSION,
@@ -842,12 +895,14 @@ static void link_rx_task(void *arg)
                     if (cfg.new_profile < LINK_NUM_PROFILES) {
                         rx_send_reply(prof, ack_prof, FRAME_TYPE_ACK, ACK_FLAG_OK,
                                       hdr.seq, hdr.session_id, NULL, 0);
-                        s_rx.active_profile       = cfg.new_profile;
-                        s_rx.stats.active_profile = cfg.new_profile;
-                        s_rx.state                = LINK_STATE_CONNECTED;
-                        s_rx.stats.state          = LINK_STATE_CONNECTED;
-                        s_rx.just_switched_cfg    = true;
-                        s_rx.last_valid_rx_ms     = now_ms();
+                        s_rx.active_profile        = cfg.new_profile;
+                        s_rx.stats.active_profile  = cfg.new_profile;
+                        s_rx.port.sample_phase_pct = (cfg.sample_phase_pct >= 20U && cfg.sample_phase_pct <= 80U)
+                                                         ? cfg.sample_phase_pct : 50U;
+                        s_rx.state                 = LINK_STATE_CONNECTED;
+                        s_rx.stats.state           = LINK_STATE_CONNECTED;
+                        s_rx.just_switched_cfg     = true;
+                        s_rx.last_valid_rx_ms      = now_ms();
                     }
                 }
                 break;
@@ -927,6 +982,7 @@ esp_err_t link_system_start(link_rx_frag_cb_t rx_cb, void *rx_user_ctx)
     s_tx.session_id           = (uint8_t)((esp_random() & 0xFEU) | 1U);
     s_tx.tx_seq               = 1U;
     s_tx.active_profile       = LINK_PROFILE_BASE;
+    s_tx.active_phase_pct     = 50U;
     s_tx.last_yield_ms        = now_ms();
     s_tx.probeup_interval_ms  = LINK_PROBEUP_MIN_INTERVAL_MS;
     s_tx.stats.state          = LINK_STATE_SEARCH;
@@ -980,24 +1036,20 @@ esp_err_t link_tx_send_message(const uint8_t *data, size_t len, uint32_t timeout
     if (len > 0 && data == NULL) {
         return ESP_ERR_INVALID_ARG;
     }
+    StaticSemaphore_t sem_buf;
     tx_app_req_t req = {
         .data       = data,
         .len        = len,
         .timeout_ms = timeout_ms,
-        .done_sem   = xSemaphoreCreateBinary(),
+        .done_sem   = xSemaphoreCreateBinaryStatic(&sem_buf),
         .result     = ESP_ERR_TIMEOUT,
     };
-    if (!req.done_sem) {
-        return ESP_ERR_NO_MEM;
-    }
 
     tx_app_req_t *preq = &req;
     if (xQueueSend(s_tx.app_queue, &preq, pdMS_TO_TICKS(timeout_ms)) != pdTRUE) {
-        vSemaphoreDelete(req.done_sem);
         return ESP_ERR_TIMEOUT;
     }
     xSemaphoreTake(req.done_sem, portMAX_DELAY);
-    vSemaphoreDelete(req.done_sem);
     return req.result;
 }
 

@@ -45,7 +45,7 @@ static struct {
     uint64_t          stream_bytes_verified;
 } s_vfy;
 
-static inline uint32_t lfsr_step(uint32_t s)
+static inline IRAM_ATTR uint32_t lfsr_step(uint32_t s)
 {
     s ^= s << 13;
     s ^= s >> 17;
@@ -53,7 +53,8 @@ static inline uint32_t lfsr_step(uint32_t s)
     return s;
 }
 
-static void fill_prbs_block(uint8_t *buf, size_t len, uint32_t block_id)
+static IRAM_ATTR __attribute__((optimize("O3")))
+void fill_prbs_block(uint8_t *buf, size_t len, uint32_t block_id)
 {
     uint32_t magic = STREAM_MAGIC;
     memcpy(buf, &magic, 4);
@@ -62,16 +63,30 @@ static void fill_prbs_block(uint8_t *buf, size_t len, uint32_t block_id)
     uint32_t st = block_id * 2654435761UL ^ 0xA55A1357UL;
     if (st == 0) st = 0x12345678UL;
 
-    for (size_t i = 8; i < len; i += 4) {
+    /* Sinh nhanh theo tu 32-bit (trai vong 4 lan = 16 byte/luot) */
+    uint32_t *w32 = (uint32_t *)(buf + 8);
+    size_t words  = (len - 8U) >> 2;
+    size_t w = 0;
+    for (; w + 4U <= words; w += 4U) {
+        st = lfsr_step(st); w32[w + 0U] = st;
+        st = lfsr_step(st); w32[w + 1U] = st;
+        st = lfsr_step(st); w32[w + 2U] = st;
+        st = lfsr_step(st); w32[w + 3U] = st;
+    }
+    for (; w < words; w++) {
         st = lfsr_step(st);
-        size_t rem = len - i;
-        memcpy(buf + i, &st, (rem >= 4U) ? 4U : rem);
+        w32[w] = st;
+    }
+    for (size_t i = 8U + (words << 2); i < len; i++) {
+        st = lfsr_step(st);
+        buf[i] = (uint8_t)(st & 0xFFU);
     }
 }
 
 /* Callback nhan tung manh du lieu tu Core 1 (Rx Task) */
-static void on_rx_fragment(const uint8_t *data, size_t len,
-                           bool is_msg_start, bool is_msg_end, void *user_ctx)
+static IRAM_ATTR __attribute__((optimize("O3")))
+void on_rx_fragment(const uint8_t *data, size_t len,
+                    bool is_msg_start, bool is_msg_end, void *user_ctx)
 {
     (void)user_ctx;
 
@@ -122,6 +137,32 @@ static void on_rx_fragment(const uint8_t *data, size_t len,
             if (st == 0) st = 0x12345678UL;
             s_vfy.stream_cur_lfsr = st;
         }
+    }
+
+    /* Nhanh kiem chung nhanh theo tu 32-bit (kiem tra tung bit cua toan bo du lieu) */
+    if (i < len && (s_vfy.stream_cur_offset & 3U) == 0U && (((uintptr_t)(data + i) & 3U) == 0U)) {
+        size_t words = (len - i) >> 2;
+        const uint32_t *w32 = (const uint32_t *)(data + i);
+        uint32_t st = s_vfy.stream_cur_lfsr;
+        uint32_t diff_acc = 0;
+        size_t w = 0;
+        for (; w + 4U <= words; w += 4U) {
+            st = lfsr_step(st); diff_acc |= (w32[w + 0U] ^ st);
+            st = lfsr_step(st); diff_acc |= (w32[w + 1U] ^ st);
+            st = lfsr_step(st); diff_acc |= (w32[w + 2U] ^ st);
+            st = lfsr_step(st); diff_acc |= (w32[w + 3U] ^ st);
+        }
+        for (; w < words; w++) {
+            st = lfsr_step(st);
+            diff_acc |= (w32[w] ^ st);
+        }
+        s_vfy.stream_cur_lfsr = st;
+        if (diff_acc != 0U) {
+            s_vfy.stream_block_bad = true;
+        }
+        size_t done = words << 2;
+        i += done;
+        s_vfy.stream_cur_offset += done;
     }
 
     while (i < len) {

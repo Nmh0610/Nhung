@@ -48,19 +48,19 @@ typedef struct {
     uint8_t          ack_profile_id;   /* Bac cham an toan dung de tra ACK */
 } phy_profile_t;
 
-/* 6 bac toc do tu P0 (10 Mbps) xuong P5 (25 kbps - kenh goc BASE) */
-#define LINK_NUM_PROFILES           (6U)
+/* 8 bac toc do tu P0 (14.55 Mbps) xuong P7 (25 kbps - kenh goc BASE) */
+#define LINK_NUM_PROFILES           (8U)
 #define LINK_PROFILE_FASTEST        (0U)
-#define LINK_PROFILE_BASE           (5U)
+#define LINK_PROFILE_BASE           (7U)
 
-/* Kich thuoc khung truyen */
-#define LINK_MAX_PAYLOAD_BYTES      (8192U)
+/* Kich thuoc khung truyen (toi da 16 KB tren day ngan de toi da hoa Goodput) */
+#define LINK_MAX_PAYLOAD_BYTES      (16384U)
 #define LINK_FRAME_HDR_SIZE         (10U)
 #define LINK_FRAME_CRC32_SIZE       (4U)
 
-/* Tham so do kenh tu dong (gui 3 khung thu 128 byte co CRC-32) */
+/* Tham so do kenh tu dong (gui 3 khung thu 256 byte co CRC-32) */
 #define LINK_PROBE_NUM_FRAMES       (3U)
-#define LINK_PROBE_PAYLOAD_BYTES    (128U)
+#define LINK_PROBE_PAYLOAD_BYTES    (256U)
 
 /* Khoang an toan dao chieu ban song cong (micro-giay) */
 #define LINK_TURNAROUND_GUARD_US    (25U)
@@ -73,8 +73,8 @@ typedef struct {
 #define LINK_HELLO_INTERVAL_MS      (40U)   /* Chu ky phat HELLO khi tim ket noi */
 #define LINK_ADAPT_WIN_SIZE         (16U)   /* Cua so theo doi 16 khung gan nhat */
 #define LINK_STEPDOWN_ERR_THRESH    (3U)    /* >= 3 khung loi / 16 khung -> ha bac */
-#define LINK_PROBEUP_CLEAN_FRAMES   (100U)  /* 100 khung sach lien tiep -> thu len bac */
-#define LINK_PROBEUP_MIN_INTERVAL_MS (3000U)/* Khoang cach toi thieu giua 2 lan thu len bac */
+#define LINK_PROBEUP_CLEAN_FRAMES   (200U)  /* 200 khung sach lien tiep -> thu len bac */
+#define LINK_PROBEUP_MIN_INTERVAL_MS (5000U)/* Khoang cach toi thieu giua 2 lan thu len bac */
 
 /* Cau hinh 2 Task chay doc lap tren 2 nhan CPU */
 #define LINK_TX_TASK_CORE           (0)
