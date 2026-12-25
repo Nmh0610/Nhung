@@ -76,7 +76,7 @@ Giao thức truyền thông 2 dây thích nghi (`A2W-Link`) giữa hai nhân CPU
 - **Hướng dẫn triển khai và vận hành hệ thống:** [`docs/Huong_Dan_Trien_Khai_Va_Van_Hanh_ESP32.docx`](docs/Huong_Dan_Trien_Khai_Va_Van_Hanh_ESP32.docx).
 - **Tài liệu mô tả thiết kế giao thức & cơ chế thích nghi:** [`docs/Tai_Lieu_Mo_Ta_Thiet_Ke_Giao_Thuc_Va_Co_Che_Thich_Nghi.docx`](docs/Tai_Lieu_Mo_Ta_Thiet_Ke_Giao_Thuc_Va_Co_Che_Thich_Nghi.docx) và [`docs/DESIGN.md`](docs/DESIGN.md).
 - **Báo cáo kết quả thực nghiệm (đầy đủ 11 mốc đo thực tế `0,2–47 m` theo 2 khoảng `0,2–8 m` và `> 8 m`):** [`docs/Bao_Cao_Ket_Qua_Thuc_Nghiem_HUST.docx`](docs/Bao_Cao_Ket_Qua_Thuc_Nghiem_HUST.docx).
-- **Bộ 12 sơ đồ kỹ thuật đen trắng:** thư mục `docs/drawio/` và ảnh PNG 300 DPI tại `docs/drawio/png/`.
+- **Bộ 10 sơ đồ kỹ thuật đen trắng:** thư mục `docs/drawio/` và ảnh PNG 300 DPI tại `docs/drawio/png/`.
 
 ## 5. Đấu Nối Phần Cứng và Nạp Chương Trình
 

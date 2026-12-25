@@ -19,3 +19,6 @@ dependencies.lock
 Thumbs.db
 __pycache__/
 *.pyc
+
+# Course lecture slides (local reference only)
+slide/

@@ -233,7 +233,7 @@
         <mxCell id="31" value="&lt;b&gt;1H&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.8;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="160" y="66" width="40" height="16" as="geometry"/>
         </mxCell>
-        <mxCell id="32" value="&lt;b&gt;5 xung huấn luyện (1H/1L)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.0;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="32" value="&lt;b&gt;Xung huấn luyện (×5)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.0;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="204" y="70" width="142" height="18" as="geometry"/>
         </mxCell>
         <mxCell id="33" value="" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">

@@ -216,7 +216,7 @@
             <mxPoint x="890" y="510" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="50" value="&lt;b&gt;Truyền tiếp&lt;/b&gt;&lt;br/&gt;đúng khung #10/11" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10.2;strokeWidth=2.2;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="50" value="&lt;b&gt;Truyền tiếp&lt;/b&gt;&lt;br/&gt;từ khung #10" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10.2;strokeWidth=2.2;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="890" y="486" width="130" height="48" as="geometry"/>
         </mxCell>
       </root>
