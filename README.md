@@ -8,15 +8,15 @@
 
 ---
 
-## 1. Phân Công Công Việc Cho 5 Thành Viên (20% / người)
+## 1. Phân Công Công Việc Và Đóng Góp Của 5 Thành Viên
 
-| STT | Thành viên | Tỷ trọng | Tệp phụ trách | Tổng dòng | Dòng lệnh | Trọng tâm phụ trách |
+| STT | Thành viên | Đóng góp | Tệp phụ trách | Tổng dòng | Dòng lệnh | Trọng tâm phụ trách |
 |---:|---|---:|---|---:|---:|---|
-| 1 | **Nguyễn Minh Hiếu** | 20% | `main/phy.c` | 214 | 198 | Tầng vật lý (PHY): thanh ghi GPIO tốc độ cao, 5 bậc tốc độ, Preamble+SFD, điều chế & lấy mẫu |
-| 2 | **Lâm Thế Anh Phúc** | 20% | `main/link.h`, `main/frame.c` | 125 | 106 | Kiến trúc giao diện 5 mô-đun, cấu trúc khung 10 B, xáo trộn XOR, CRC-8 DRAM & ROM CRC-32 |
-| 3 | **Nguyễn Minh Hưng** | 20% | `main/tx_task.c` | 134 | 120 | Phía phát (Core 0 — `Tx Task`): Training dò kênh, phân mảnh SAR, ARQ, Step-Down & Step-Up |
-| 4 | **Bùi Minh Nghĩa** | 20% | `main/rx_task.c` | 87 | 80 | Phía thu (Core 1 — `Rx Task`): nhận khung, chống trùng gói, phục hồi nóng Hot-Plug & Watchdog |
-| 5 | **Nguyễn Như Huy** | 20% | `main/main.c`, `main/CMakeLists.txt` | 111 | 101 | Tích hợp hệ thống, bộ kiểm thử Test 1/2/3, đo Goodput theo độ dài dây & vận hành Demo |
+| 1 | **Nguyễn Minh Hiếu** | **30%** | `main/phy.c` | 214 | 198 | Tầng vật lý (PHY); kiểm thử thực tế trên mạch, đo Goodput `0,2–47 m` và biên soạn toàn bộ bộ tài liệu & báo cáo |
+| 2 | **Nguyễn Minh Hưng** | **17,5%** | `main/tx_task.c` | 134 | 120 | Phía phát (Core 0 — `Tx Task`): Training dò kênh, phân mảnh SAR, ARQ, Step-Down & Step-Up |
+| 3 | **Lâm Thế Anh Phúc** | **17,5%** | `main/link.h`, `main/frame.c` | 125 | 106 | Kiến trúc giao diện 5 mô-đun, cấu trúc khung 10 B, xáo trộn XOR, CRC-8 DRAM & ROM CRC-32 |
+| 4 | **Bùi Minh Nghĩa** | **17,5%** | `main/rx_task.c` | 87 | 80 | Phía thu (Core 1 — `Rx Task`): nhận khung, chống trùng gói, phục hồi nóng Hot-Plug & Watchdog |
+| 5 | **Nguyễn Như Huy** | **17,5%** | `main/main.c`, `main/CMakeLists.txt` | 111 | 101 | Tích hợp hệ thống, cấu hình biên dịch và bộ chương trình kiểm thử Test 1/2/3 |
 | | **Tổng cộng** | **100%** | **7 tệp trong `main/`** | **671** | **605** | **Giảm 79% số dòng so với bản cũ (`3.205` dòng / 14 tệp)** |
 
 ### Chi tiết phần việc của từng thành viên
