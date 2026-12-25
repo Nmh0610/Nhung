@@ -1,24 +1,24 @@
-# ESP32-WROOM-32 Adaptive 2-Wire GPIO Link — Bản Rút Gọn (`ban-moi`, 4–5 Mbps)
+# ESP32-WROOM-32 Adaptive 2-Wire GPIO Link — Bản Tinh Gọn (`ban-moi`, ~500 dòng)
 
-Đây là **bản rút gọn (`ban-moi`)** tập trung vào mã nguồn ngắn gọn, dễ đọc và dễ trình bày (chỉ còn **7 tệp** trong `main/`, không dùng lệnh hợp ngữ inline, bỏ bảng LUT đổi chân, bỏ quét pha 3 điểm và rút gọn xuống **5 Profile** hướng tới tốc độ hữu ích **4–5 Mbps**).
+Đây là **bản tinh gọn (`ban-moi`)** tối ưu tối đa độ ngắn gọn và dễ đọc của mã nguồn (chỉ còn **4 tệp**, **527 dòng tổng / 481 dòng lệnh** trong thư mục `main/`), hướng tới tốc độ hữu ích **4–5 Mbps** trên dây ngắn/trung bình và vẫn đáp ứng đầy đủ mọi yêu cầu của đề bài.
 
 > **Hai phiên bản trên kho lưu trữ này:**
-> - Nhánh **`ban-moi`** *(nhánh hiện tại)*: bản rút gọn 7 tệp (`~1.440` dòng tổng), 5 Profile (`5,93 Mbps → 25 kbps`), 2 chế độ vật lý (`2BIT_PAR` và `DIFF_MAJ5`), mục tiêu Goodput **4–5 Mbps**.
-> - Nhánh **`ban-cu`** *(và `main`)*: bản tối ưu đầy đủ 14 tệp (`~3.200` dòng tổng), 8 Profile (`14,55 Mbps → 25 kbps`), đạt **11,95–12,88 Mbps** trên dây ngắn kèm bộ báo cáo đo 12 mốc (`0,2–46 m`).
+> - Nhánh **`ban-moi`** *(nhánh hiện tại)*: bản tinh gọn **4 tệp** (`527` dòng tổng / `481` dòng lệnh), 5 bậc tốc độ (`5,93 Mbps → 25 kbps`), 2 chế độ vật lý (`2BIT_PAR` và `DIFF_MAJ5`), mục tiêu Goodput **4–5 Mbps**.
+> - Nhánh **`ban-cu`** *(và `main`)*: bản hiệu năng cao đầy đủ **14 tệp** (`3.205` dòng tổng), 8 bậc tốc độ (`14,55 Mbps → 25 kbps`), đạt **11,95–12,88 Mbps** trên dây ngắn kèm bộ báo cáo đo 12 mốc (`0,2–46 m`).
 
 ---
 
-## 1. Cấu Trúc Thư Mục `main/` (7 tệp)
+## 1. Cấu Trúc Thư Mục `main/` (4 tệp — 527 dòng tổng)
 
-| Tệp | Vai trò |
-|---|---|
-| `main/CMakeLists.txt` | Khai báo 3 tệp nguồn `.c` cho ESP-IDF |
-| `main/protocol_config.h` | Cố định 4 chân `32/33 ↔ 25/26`, cấu trúc 5 Profile và hằng số ARQ/timeout |
-| `main/phy_layer.h` / `.c` | Đọc/ghi trực tiếp thanh ghi GPIO, Preamble + SFD, 2 chế độ (`2BIT_PAR` 50% và `DIFF_MAJ5`) |
-| `main/link_layer.h` / `.c` | Gộp Header 10 B + CRC-8 + CRC-32 + XOR, `Tx Task` (Core 0), `Rx Task` (Core 1), Training, SAR, ARQ, Step-Down, Hot-Plug |
-| `main/main.c` | Khởi chạy hệ thống và tự động chạy Test 1 (10 mẫu), Test 2 (Goodput 5 s), Test 3 (Live & Hot-Plug) |
+| Tệp | Tổng dòng | Dòng lệnh | Vai trò |
+|---|---:|---:|---|
+| `main/CMakeLists.txt` | 5 | 5 | Đăng ký 2 tệp nguồn `main.c`, `link.c` với ESP-IDF |
+| `main/link.h` | 20 | 16 | Giao diện lập trình tối giản (`link_init`, `link_wait`, `link_send`, `link_get_info`) |
+| `main/link.c` | 396 | 364 | Toàn bộ tầng vật lý (GPIO thanh ghi, Preamble+SFD, `2BIT_PAR` & `DIFF_MAJ5`), đóng khung Header-Only + ROM CRC-8/CRC-32 + XOR, `Tx Task` (Core 0) và `Rx Task` (Core 1) tách biệt RAM, Training, ARQ, SAR, Step-Down/Step-Up và Hot-Plug |
+| `main/main.c` | 106 | 96 | Tự động chạy Test 1 (10 mẫu nhị phân biên), Test 2 (đo Goodput 5 s) và Test 3 (Live Stream & Hot-Plug) |
+| **Tổng cộng** | **527** | **481** | **Giảm 83,5% số dòng so với bản đầy đủ** |
 
-## 2. Thang 5 Profile Tốc Độ
+## 2. Thang 5 Bậc Tốc Độ Thích Nghi
 
 | ID | Tên Profile | Chế độ PHY | `T_sym` | Tải tối đa | Tốc độ thô | Bậc ACK |
 |---:|---|---|---:|---:|---:|---|
@@ -30,7 +30,7 @@
 
 ## 3. Đấu Nối Phần Cứng và Nạp Chương Trình
 
-- Nối trực tiếp 2 dây: **`GPIO 32 ↔ GPIO 25`** (`W0`) và **`GPIO 33 ↔ GPIO 26`** (`W1`), không mắc linh kiện ngoài.
+- Nối trực tiếp 2 dây dẫn: **`GPIO 32 ↔ GPIO 25`** (`W0`) và **`GPIO 33 ↔ GPIO 26`** (`W1`), không sử dụng linh kiện điện tử bổ sung và không dùng ngoại vi truyền thông chuyên dụng.
 - Mở **ESP-IDF Terminal** và chạy:
 
 ```powershell
@@ -39,9 +39,9 @@ idf.py build
 idf.py -p COM3 flash monitor
 ```
 
-- Chuyển nhanh giữa hai bản bằng Git:
+- Chuyển nhanh giữa hai phiên bản bằng Git:
 
 ```powershell
-git checkout ban-cu    # Chuyển về bản đầy đủ 8 Profile (12,88 Mbps)
-git checkout ban-moi   # Chuyển sang bản rút gọn 5 Profile (4-5 Mbps)
+git checkout ban-cu    # Chuyển về bản đầy đủ 8 bậc tốc độ (12,88 Mbps)
+git checkout ban-moi   # Chuyển sang bản tinh gọn ~500 dòng (4-5 Mbps)
 ```
