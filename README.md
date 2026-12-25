@@ -8,16 +8,55 @@
 
 ---
 
-## 1. Phân Chia 5 Mô-đun Cho 5 Thành Viên (`main/`)
+## 1. Phân Công Công Việc Cho 5 Thành Viên (20% / người)
 
-| Thành viên | Tệp phụ trách | Tổng dòng | Dòng lệnh | Vai trò chính |
-|---|---|---:|---:|---|
-| **Người 1** | `main/phy.c` | 214 | 198 | Tầng vật lý (thanh ghi GPIO tốc độ cao, 5 bậc tốc độ, Preamble+SFD 4 cạnh lên, `2BIT_PAR` 50% & `DIFF_MAJ5` 5 mẫu) |
-| **Người 2** | `main/link.h` + `main/frame.c` | 125 | 106 | Giao diện chung, khung Header 10 B (6 khung điều khiển không tải), xáo trộn XOR, bảng tra CRC-8 trong DRAM & ROM CRC-32 |
-| **Người 3** | `main/tx_task.c` | 134 | 120 | Phía phát (Core 0 — `s_tx` tách biệt), Training 2 khung/bậc, SAR, Stop-and-Wait ARQ, Step-Down & Step-Up 15 s |
-| **Người 4** | `main/rx_task.c` | 87 | 80 | Phía thu (Core 1 — `s_rx` tách biệt), chống trùng gói (`exp_seq - 1`), Hot-Plug timeout 400 ms, Watchdog yield |
-| **Người 5** | `main/main.c` + `main/CMakeLists.txt` | 111 | 101 | Tích hợp hệ thống, Test 1 (10 mẫu nhị phân biên), Test 2 (Goodput 5 s), Test 3 (Live & Hot-Plug) |
-| **Tổng cộng** | **7 tệp** | **671** | **605** | **Giảm 79% số dòng so với bản cũ** |
+| STT | Thành viên | Tỷ trọng | Tệp phụ trách | Tổng dòng | Dòng lệnh | Trọng tâm phụ trách |
+|---:|---|---:|---|---:|---:|---|
+| 1 | **Nguyễn Minh Hiếu** | 20% | `main/phy.c` | 214 | 198 | Tầng vật lý (PHY): thanh ghi GPIO tốc độ cao, 5 bậc tốc độ, Preamble+SFD, điều chế & lấy mẫu |
+| 2 | **Lâm Thế Anh Phúc** | 20% | `main/link.h`, `main/frame.c` | 125 | 106 | Kiến trúc giao diện 5 mô-đun, cấu trúc khung 10 B, xáo trộn XOR, CRC-8 DRAM & ROM CRC-32 |
+| 3 | **Nguyễn Minh Hưng** | 20% | `main/tx_task.c` | 134 | 120 | Phía phát (Core 0 — `Tx Task`): Training dò kênh, phân mảnh SAR, ARQ, Step-Down & Step-Up |
+| 4 | **Bùi Minh Nghĩa** | 20% | `main/rx_task.c` | 87 | 80 | Phía thu (Core 1 — `Rx Task`): nhận khung, chống trùng gói, phục hồi nóng Hot-Plug & Watchdog |
+| 5 | **Nguyễn Như Huy** | 20% | `main/main.c`, `main/CMakeLists.txt` | 111 | 101 | Tích hợp hệ thống, bộ kiểm thử Test 1/2/3, đo Goodput theo độ dài dây & vận hành Demo |
+| | **Tổng cộng** | **100%** | **7 tệp trong `main/`** | **671** | **605** | **Giảm 79% số dòng so với bản cũ (`3.205` dòng / 14 tệp)** |
+
+### Chi tiết phần việc của từng thành viên
+
+#### 1. Nguyễn Minh Hiếu — Tầng Vật lý PHY (`main/phy.c`)
+- Cấu hình 4 chân GPIO (`W0: 32 ↔ 25`, `W1: 33 ↔ 26`) ở chế độ bán song công Push-Pull / Hi-Z kèm điện trở kéo xuống nội, dòng lái `GPIO_DRIVE_CAP_2` (20 mA), đảm bảo không tranh chấp bus (`phy_init_pins`, `set_oe`, `phy_idle`).
+- Xây dựng bảng 5 bậc tốc độ `g_profs[5]` đồng bộ bội số bus APB 80 MHz (`81, 162, 480, 1200, 9600` chu kỳ CPU).
+- Cài đặt đọc/ghi trực tiếp thanh ghi GPIO không chèn `memw` thừa (`fast_rd`, `fast_wr`), vòng phát/thu trải phẳng 4 ký tự/byte (`tx_bytes`, `rx_bytes` đạt ~15 chu kỳ/ký tự) và 2 chế độ vật lý (`PHY_2BIT_PAR` lấy mẫu tâm 50% và `PHY_DIFF_MAJ5` lọc đa số 5 mẫu + lọc 3 lần đọc `rd_clean` cho dây dài).
+- Cài đặt đồng bộ không dây xung nhịp: phát Preamble 5 xung 1H + SFD 3H (`phy_send`) và khóa pha trung bình tối đa 4 cạnh lên (`rx_lock_sfd`, `phy_recv`, `phy_frame_us`).
+- **Phần tài liệu & bảo vệ:** Mục 1.1, 1.2, 5.1 (tầng vật lý, điện học Push-Pull/Hi-Z, suy hao RC, định thời GPIO).
+
+#### 2. Lâm Thế Anh Phúc — Giao diện chung, Đóng khung & Kiểm lỗi (`main/link.h`, `main/frame.c`)
+- Thiết kế tệp giao diện chung `main/link.h` phân tách ranh giới API giữa 5 mô-đun (`phy_*`, `frame_*`, `tx_*`, `rx_*`, `link_*`).
+- Định nghĩa cấu trúc tiêu đề 10 byte `hdr_t` (`Sync 0xA5 0x5A`, `Type`, `Flags`, `Seq`, `Len`, `SID`, `CRC-8`) với 6 khung điều khiển chỉ gồm tiêu đề (`Len = 0`) và 1 khung `F_DATA`.
+- Cài đặt xáo trộn dữ liệu XOR xoay theo số thứ tự `(seq * 5) & 15` (`xor_buf`) phá chuỗi bit tĩnh `0x00`/`0xFF` và tạo mẫu kiểm thử kênh `frame_fill_probe`.
+- Cài đặt kiểm lỗi 2 lớp: bảng tra CRC-8 16 byte đặt trong DRAM (`crc8_fast`, đa thức `0x07`, chạy ~70 chu kỳ kịp kiểm tra trong khoảng nghỉ `t_gap` qua `frame_mk_hdr` / `frame_chk_hdr`) và ROM CRC-32 IEEE 802.3 (`frame_pack_pl`, `frame_unpack_pl`).
+- **Phần tài liệu & bảo vệ:** Mục 1.3 và Chương 2 tài liệu mô tả (định dạng khung, xáo trộn XOR, CRC-8 / CRC-32, minh họa đóng gói khung).
+
+#### 3. Nguyễn Minh Hưng — Phía phát & Cơ chế thích nghi Core 0 (`main/tx_task.c`)
+- Quản lý vùng nhớ tĩnh `s_tx` tách biệt hoàn toàn trên nhân 0 (`tx_init_ctx`, `link_get_info`).
+- Cài đặt bắt tay khám phá kênh nền `P4_25K_BASE` (`F_HELLO` / `F_HACK`), huấn luyện kênh tự động `P0 → P3` bằng 2 khung thử 128 byte mỗi bậc (`tx_connect`, `tx_probe`) và chốt cấu hình tốc độ (`tx_set_cfg`).
+- Cài đặt phân mảnh bản tin kích thước bất kỳ (SAR với cờ `FL_START` / `FL_END`) và truyền tin cậy Stop-and-Wait ARQ (`link_send`, `tx_xchg`).
+- Cài đặt thuật toán thích nghi động: tự **hạ bậc (Step-Down)** sau 2 lần lỗi liên tiếp (tự đồng bộ lại nếu cần thu nhỏ cỡ mảnh), tự **nâng bậc (Step-Up)** sau mỗi 15 giây ổn định, phát hiện 5 timeout ACK rơi về `SEARCH` (`tx_drop`) và nghỉ đồng bộ 5 ms khi nhận cờ `FL_YIELD`.
+- **Phần tài liệu & bảo vệ:** Mục 3.1, 3.2 và 4.1 (máy trạng thái thích nghi, thuật toán Training/Step-Down/Step-Up, SAR và ARQ phía phát).
+
+#### 4. Bùi Minh Nghĩa — Phía thu & Phục hồi nóng Core 1 (`main/rx_task.c`)
+- Quản lý vùng nhớ tĩnh `s_rx` độc lập hoàn toàn và khởi chạy tác vụ `rx_task` ghim chặt trên nhân 1 (`link_init`, `rx_get_crc_err`).
+- Xử lý đầy đủ vòng lặp thu cho 4 nhóm khung: `F_HELLO` (nhận diện cùng mã phiên `sid` để khôi phục đúng `exp_seq`), `F_PROBE` (chuyển tạm sang bậc ứng viên nhận và đối chiếu 2 khung thử 128 byte), `F_CFG` (chốt bậc mới) và `F_DATA`.
+- Cài đặt kiểm soát thứ tự & chống trùng gói (`h.seq == exp_seq` mới gọi callback giao dữ liệu lên ứng dụng; `h.seq == exp_seq - 1` trả lại `F_ACK` mà không ghi trùng).
+- Cài đặt giám sát mất kết nối phía thu (400 ms im lặng tự quay về `SEARCH` trên `P4_25K_BASE` và nhả Hi-Z), phản hồi `F_ACK` / `F_NACK` trên bậc chậm hơn và phát cờ `FL_YIELD` nghỉ 2 ms mỗi 1,5 s bảo vệ Watchdog (`rx_reply`).
+- **Phần tài liệu & bảo vệ:** Mục 2.2 và 4.2 (cô lập RAM hai nhân, chống trùng/mất gói, phục hồi nóng Hot-Plug, timeout 400 ms và an toàn Watchdog).
+
+#### 5. Nguyễn Như Huy — Ứng dụng kiểm thử, Đo Goodput & Demo (`main/main.c`, `main/CMakeLists.txt`)
+- Tích hợp hệ thống trong `app_main`, cấu hình biên dịch ESP-IDF v6.1 (`main/CMakeLists.txt`) và khởi chạy `tx_app_task` trên Core 0.
+- Xây dựng **Test 1** (`run_case`): tự động truyền và đối chiếu `memcmp` 10 mẫu nhị phân biên (`0 B`, `1 B 0x00`, `2 B 0xA55A`, `17 B`, `256 B`, `1 KB 0x00`, `1 KB 0xFF`, `1 KB crosstalk`, `4099 B`, `32 KB`).
+- Xây dựng **Test 2**: đo Goodput liên tục 5 giây bằng luồng PRBS 32 KB, tính hiệu suất kênh và xác nhận `0 BAD`.
+- Xây dựng **Test 3**: luồng kiểm chứng trực tiếp nhúng mã khối `blk_id` 4 byte (chống lệch khi rút dây dài), in log `[LIVE]` mỗi 2 giây phục vụ đo các mốc độ dài dây dẫn và trình diễn rút/đổi dây nóng.
+- **Phần tài liệu & bảo vệ:** Toàn bộ Báo cáo kết quả thực nghiệm (Test 1/2/3, đặc tuyến Goodput theo độ dài dây, phân tích ngân sách thời gian) và vận hành demo trực tiếp trên mạch.
+
+---
 
 ## 2. Thang 5 Bậc Tốc Độ Thích Nghi
 
