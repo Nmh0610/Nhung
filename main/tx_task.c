@@ -106,7 +106,7 @@ esp_err_t link_send(const uint8_t *data, size_t total, uint32_t to_ms) {
             if (got) s_tx.to_cnt = 0;
             if (got && rh.type == F_ACK && rh.seq == seq) {
                 acked = true; s_tx.seq = (uint16_t)(seq + 1U);
-                if (rh.flags & FL_YIELD) { vTaskDelay(pdMS_TO_TICKS(3)); s_tx.last_yield = link_ms(); }
+                if (rh.flags & FL_YIELD) { vTaskDelay(pdMS_TO_TICKS(5)); s_tx.last_yield = link_ms(); }
             } else if (!got && ++s_tx.to_cnt >= 5U) { tx_drop("5 ACK timeouts"); vTaskDelay(pdMS_TO_TICKS(40)); break; }
             else if (++tries >= 2U && s_tx.prof < PROF_BASE) {
                 s_tx.last_up = link_ms();

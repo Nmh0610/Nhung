@@ -19,14 +19,22 @@ static portMUX_TYPE s_mux[2]; /* 2 spinlock rieng: [1] cho Core 0 (TX), [0] cho 
 
 static inline IRAM_ATTR void wait_cyc(uint32_t t) { while ((int32_t)(esp_cpu_get_cycle_count() - t) < 0) {} }
 
+static inline IRAM_ATTR uint32_t fast_rd(uint32_t addr) {
+    uint32_t v; __asm__ __volatile__("l32i %0, %1, 0" : "=r"(v) : "r"(addr)); return v;
+}
+static inline IRAM_ATTR void fast_wr(uint32_t addr, uint32_t v) {
+    __asm__ __volatile__("s32i %0, %1, 0" :: "r"(v), "r"(addr));
+}
+
 static inline IRAM_ATTR void wr_2bit(bool tx, uint32_t s) {
-    if (tx) { REG_WRITE(GPIO_OUT1_REG, s & 3U); return; }
-    uint32_t set = (s & 3U) << RX_W0;
-    GPIO.out_w1ts = set; GPIO.out_w1tc = RX_MASK0 & ~set;
+    if (tx) { fast_wr(GPIO_OUT1_REG, s & 3U); return; }
+    uint32_t set = (s & 3U) << RX_W0, clr = RX_MASK0 & ~set;
+    if (set) GPIO.out_w1ts = set;
+    if (clr) GPIO.out_w1tc = clr;
 }
 
 static inline IRAM_ATTR uint32_t rd_2bit(bool tx) {
-    return tx ? (REG_READ(GPIO_IN1_REG) & 3U) : ((REG_READ(GPIO_IN_REG) >> RX_W0) & 3U);
+    return tx ? (fast_rd(GPIO_IN1_REG) & 3U) : ((fast_rd(GPIO_IN_REG) >> RX_W0) & 3U);
 }
 
 static inline IRAM_ATTR uint32_t rd_clean(bool tx, uint32_t ph) {
@@ -38,8 +46,10 @@ static inline IRAM_ATTR uint32_t rd_clean(bool tx, uint32_t ph) {
 
 static inline IRAM_ATTR void set_oe(bool tx, bool en) {
     wr_2bit(tx, 0);
+    __asm__ __volatile__("memw" ::: "memory");
     if (tx) { if (en) GPIO.enable1_w1ts.val = 3UL;      else GPIO.enable1_w1tc.val = 3UL; }
     else    { if (en) GPIO.enable_w1ts      = RX_MASK0; else GPIO.enable_w1tc      = RX_MASK0; }
+    __asm__ __volatile__("memw" ::: "memory");
 }
 
 esp_err_t phy_init_pins(gpio_num_t w0, gpio_num_t w1, bool tx) {
@@ -65,22 +75,40 @@ uint32_t phy_frame_us(uint8_t pid, uint16_t plen) {
 static IRAM_ATTR __attribute__((optimize("O3")))
 uint32_t tx_bytes(bool tx, const phy_prof_t *pr, const uint8_t *b, uint16_t len, uint32_t nt) {
     uint32_t sc = pr->sym_cyc;
+    if (pr->mod == PHY_DIFF_MAJ5) {
+        for (uint16_t i = 0; i < len; i++) {
+            uint32_t v = b[i];
+            for (int k = 0; k < 8; k++, v >>= 1, nt += sc) { wait_cyc(nt); wr_2bit(tx, (v & 1U) ? 1U : 2U); }
+        }
+        return nt;
+    }
+    if (tx) {
+        for (uint16_t i = 0; i < len; i++) {
+            uint32_t v = b[i];
+            wait_cyc(nt); fast_wr(GPIO_OUT1_REG, v & 3U);        nt += sc;
+            wait_cyc(nt); fast_wr(GPIO_OUT1_REG, (v >> 2) & 3U); nt += sc;
+            wait_cyc(nt); fast_wr(GPIO_OUT1_REG, (v >> 4) & 3U); nt += sc;
+            wait_cyc(nt); fast_wr(GPIO_OUT1_REG, (v >> 6) & 3U); nt += sc;
+        }
+        return nt;
+    }
     for (uint16_t i = 0; i < len; i++) {
         uint32_t v = b[i];
-        if (pr->mod == PHY_DIFF_MAJ5)
-            for (int k = 0; k < 8; k++, v >>= 1, nt += sc) { wait_cyc(nt); wr_2bit(tx, (v & 1U) ? 1U : 2U); }
-        else
-            for (int k = 0; k < 4; k++, v >>= 2, nt += sc) { wait_cyc(nt); wr_2bit(tx, v & 3U); }
+        wait_cyc(nt); wr_2bit(false, v & 3U);        nt += sc;
+        wait_cyc(nt); wr_2bit(false, (v >> 2) & 3U); nt += sc;
+        wait_cyc(nt); wr_2bit(false, (v >> 4) & 3U); nt += sc;
+        wait_cyc(nt); wr_2bit(false, (v >> 6) & 3U); nt += sc;
     }
     return nt;
 }
 
 static IRAM_ATTR __attribute__((optimize("O3")))
 uint32_t rx_bytes(bool tx, const phy_prof_t *pr, uint8_t *d, uint16_t len, uint32_t nt) {
-    uint32_t sc = pr->sym_cyc, st = (sc / 8U < 32U) ? 32U : (sc / 8U);
-    for (uint16_t i = 0; i < len; i++) {
-        uint32_t b = 0;
-        if (pr->mod == PHY_DIFF_MAJ5) {
+    uint32_t sc = pr->sym_cyc;
+    if (pr->mod == PHY_DIFF_MAJ5) {
+        uint32_t st = (sc / 8U < 32U) ? 32U : (sc / 8U);
+        for (uint16_t i = 0; i < len; i++) {
+            uint32_t b = 0;
             for (int bit = 0; bit < 8; bit++, nt += sc) {
                 int32_t sum = 0;
                 for (int k = -2; k <= 2; k++) {
@@ -89,33 +117,57 @@ uint32_t rx_bytes(bool tx, const phy_prof_t *pr, uint8_t *d, uint16_t len, uint3
                 }
                 if (sum > 0) b |= (1U << bit);
             }
-        } else for (int k = 0; k < 8; k += 2, nt += sc) { wait_cyc(nt); b |= rd_2bit(tx) << k; }
+            d[i] = (uint8_t)b;
+        }
+        return nt;
+    }
+    if (!tx) {
+        for (uint16_t i = 0; i < len; i++) {
+            wait_cyc(nt); uint32_t b = (fast_rd(GPIO_IN_REG) >> RX_W0) & 3U;        nt += sc;
+            wait_cyc(nt);          b |= ((fast_rd(GPIO_IN_REG) >> RX_W0) & 3U) << 2; nt += sc;
+            wait_cyc(nt);          b |= ((fast_rd(GPIO_IN_REG) >> RX_W0) & 3U) << 4; nt += sc;
+            wait_cyc(nt);          b |= ((fast_rd(GPIO_IN_REG) >> RX_W0) & 3U) << 6; nt += sc;
+            d[i] = (uint8_t)b;
+        }
+        return nt;
+    }
+    for (uint16_t i = 0; i < len; i++) {
+        wait_cyc(nt); uint32_t b = fast_rd(GPIO_IN1_REG) & 3U;        nt += sc;
+        wait_cyc(nt);          b |= (fast_rd(GPIO_IN1_REG) & 3U) << 2; nt += sc;
+        wait_cyc(nt);          b |= (fast_rd(GPIO_IN1_REG) & 3U) << 4; nt += sc;
+        wait_cyc(nt);          b |= (fast_rd(GPIO_IN1_REG) & 3U) << 6; nt += sc;
         d[i] = (uint8_t)b;
     }
     return nt;
 }
 
-/* Dong bo Preamble (5 xung 1H) + SFD (1 xung 3H) -> canh trung diem canh len/xuong */
-static IRAM_ATTR bool rx_lock_sfd(bool tx, uint32_t ph, uint32_t cur, uint32_t *d0) {
-    uint32_t mw = 6U * ph, pre_ok = 0;
+/* Dong bo Preamble (5 xung 1H) + SFD (1 xung 3H) -> trung binh toi da 4 canh len giam jitter */
+static IRAM_ATTR __attribute__((optimize("O3")))
+bool rx_lock_sfd(bool tx, uint32_t ph, uint32_t cur, uint32_t *d0) {
+    uint32_t rises[8], rcnt = 0, mw = 6U * ph, sfd = 0, tol = (ph / 2U > 60U) ? (ph / 2U) : 60U;
+    bool found = false;
     for (uint32_t i = 0; i < PRE_PULSES + 3U; i++) {
         uint32_t dl = esp_cpu_get_cycle_count() + mw;
         while (rd_clean(tx, ph) != 0U) if ((int32_t)(esp_cpu_get_cycle_count() - dl) >= 0) return false;
         uint32_t fall = esp_cpu_get_cycle_count(), w = fall - cur;
-        if (w >= 2U * ph && w <= 4U * ph + ph / 2U) {
-            if (pre_ok < 2U) return false;
-            *d0 = cur + 4U * ph + (uint32_t)((int32_t)(w - 3U * ph) / 2);
-            return true;
-        }
+        if (w >= 2U * ph && w <= 4U * ph + ph / 2U) { found = true; sfd = cur; break; }
         if (w > 4U * ph + ph / 2U) return false;
-        if (w >= ph / 2U) pre_ok++;
+        if (rcnt < 8U) rises[rcnt++] = cur;
         dl = fall + mw; uint32_t tp = fall, tn;
         while ((tn = esp_cpu_get_cycle_count()), rd_clean(tx, ph) != 3U) {
             tp = tn; if ((int32_t)(tn - dl) >= 0) return false;
         }
         cur = tp + ((tn - tp) >> 1);
     }
-    return false;
+    if (!found) return false;
+    int32_t esum = 0; uint32_t valid = 1U, n = (rcnt < 3U) ? rcnt : 3U;
+    for (uint32_t k = 1U; k <= n; k++) {
+        int32_t d = (int32_t)(rises[rcnt - k] - (sfd - k * 2U * ph));
+        if (d >= -(int32_t)tol && d <= (int32_t)tol) { esum += d; valid++; }
+    }
+    if (valid < 2U) return false;
+    *d0 = (sfd + (uint32_t)(esum / (int32_t)valid)) + 4U * ph;
+    return true;
 }
 
 void IRAM_ATTR phy_send(bool tx, uint8_t pid, const uint8_t *h10, const uint8_t *pl, uint16_t len) {
