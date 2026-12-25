@@ -305,8 +305,8 @@
             <mxPoint x="620" y="148" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="49" value="&lt;b&gt;MAJ3 (±T&lt;sub&gt;sym&lt;/sub&gt;/5)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.3;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="572" y="168" width="78" height="24" as="geometry"/>
+        <mxCell id="49" value="&lt;b&gt;Lọc 3 mẫu (±T&lt;sub&gt;sym&lt;/sub&gt;/5)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.1;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="566" y="168" width="92" height="24" as="geometry"/>
         </mxCell>
         <mxCell id="50" value="" style="endArrow=classic;startArrow=classic;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.2;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
@@ -623,8 +623,8 @@
             <mxPoint x="558" y="412" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="99" value="&lt;b&gt;MAJ5 (5 mẫu ±2·T/8)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.4;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="476" y="432" width="112" height="22" as="geometry"/>
+        <mxCell id="99" value="&lt;b&gt;Lọc 5 mẫu (±2·T&lt;sub&gt;sym&lt;/sub&gt;/8)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.3;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="468" y="432" width="128" height="22" as="geometry"/>
         </mxCell>
         <mxCell id="100" value="&lt;b&gt;Tx Push-Pull (Rx: Hi-Z)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=9.2;strokeWidth=1.4;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="78" y="526" width="202" height="26" as="geometry"/>
@@ -632,7 +632,7 @@
         <mxCell id="101" value="&lt;b&gt;Hai đầu Hi-Z (PD 45 kΩ)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=8.6;strokeWidth=1.2;align=center;verticalAlign=middle;fontFamily=Helvetica;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
           <mxGeometry x="280" y="526" width="120" height="26" as="geometry"/>
         </mxCell>
-        <mxCell id="102" value="&lt;b&gt;Rx Push-Pull phản hồi ACK/NACK trên ack_profile_id (Tx: Hi-Z)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=9.2;strokeWidth=2.0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="102" value="&lt;b&gt;Rx Push-Pull phản hồi ACK/NACK trên bậc phản hồi chậm hơn (Tx: Hi-Z)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=9.2;strokeWidth=2.0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="400" y="526" width="412" height="26" as="geometry"/>
         </mxCell>
         <mxCell id="103" value="&lt;b&gt;Hai đầu Hi-Z&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=8.8;strokeWidth=1.2;align=center;verticalAlign=middle;fontFamily=Helvetica;dashed=1;dashPattern=6 4;" vertex="1" parent="1">

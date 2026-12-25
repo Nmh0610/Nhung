@@ -122,7 +122,7 @@
         <mxCell id="40" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="20" y="312" width="316" height="232" as="geometry"/>
         </mxCell>
-        <mxCell id="41" value="&lt;b&gt;Chế độ 1: PHY_MOD_2BIT_PAR (P0–P4)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11.0;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="41" value="&lt;b&gt;Chế độ 1: Song song 2-bit (P0–P4)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11.0;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="20" y="312" width="316" height="32" as="geometry"/>
         </mxCell>
         <mxCell id="42" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=2.0;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
@@ -182,7 +182,7 @@
         <mxCell id="54" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="362" y="312" width="316" height="232" as="geometry"/>
         </mxCell>
-        <mxCell id="55" value="&lt;b&gt;Chế độ 2: PHY_MOD_2BIT_MAJ3 (P5)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11.0;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="55" value="&lt;b&gt;Chế độ 2: Song song lọc 3 mẫu (P5)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11.0;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="362" y="312" width="316" height="32" as="geometry"/>
         </mxCell>
         <mxCell id="56" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=2.0;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
@@ -240,13 +240,13 @@
         <mxCell id="66" value="100%" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="626" y="438" width="40" height="18" as="geometry"/>
         </mxCell>
-        <mxCell id="67" value="&lt;b&gt;Lấy 3 mẫu quanh tâm (±T_sym/5) bầu đa số&lt;/b&gt;&lt;br/&gt;maj = (v0&amp;amp;v1)|(v1&amp;amp;v2)|(v0&amp;amp;v2)&lt;br/&gt;Lọc gai xung và phản xạ (1,00 Mbps)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10.3;strokeWidth=1.0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="67" value="&lt;b&gt;Lấy 3 mẫu quanh tâm (±T&lt;sub&gt;sym&lt;/sub&gt;/5)&lt;/b&gt;&lt;br/&gt;Bầu chọn đa số 2/3 trên từng dây&lt;br/&gt;Lọc gai xung và phản xạ (1,00 Mbps)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10.3;strokeWidth=1.0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="376" y="462" width="288" height="70" as="geometry"/>
         </mxCell>
         <mxCell id="68" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="704" y="312" width="316" height="232" as="geometry"/>
         </mxCell>
-        <mxCell id="69" value="&lt;b&gt;Chế độ 3: PHY_MOD_DIFF_MAJ5 (P6–P7)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11.0;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="69" value="&lt;b&gt;Chế độ 3: Giả vi sai lọc 5 mẫu (P6–P7)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11.0;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="704" y="312" width="316" height="32" as="geometry"/>
         </mxCell>
         <mxCell id="70" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=2.0;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
