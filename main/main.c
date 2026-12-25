@@ -99,7 +99,7 @@ static void tx_app_task(void *arg) {
 }
 
 void app_main(void) {
-    ESP_LOGI(TAG, "=== ESP32 2-Wire Adaptive Link (Ban Gon) | W0:32<->25, W1:33<->26 ===");
+    ESP_LOGI(TAG, "=== ESP32 2-Wire Adaptive Link | W0:32<->25, W1:33<->26 ===");
     s_sem = xSemaphoreCreateBinary();
     ESP_ERROR_CHECK(link_init(on_rx));
     xTaskCreatePinnedToCore(tx_app_task, "tx_task", 8192, NULL, 5, NULL, 0);

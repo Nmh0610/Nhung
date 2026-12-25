@@ -1,10 +1,6 @@
-# ESP32-WROOM-32 Adaptive 2-Wire GPIO Link — Bản 5 Mô-đun (`ban-moi`, ~605 dòng lệnh)
+# ESP32-WROOM-32 Adaptive 2-Wire GPIO Link (A2W-Link)
 
-Đây là **bản rút gọn chia 5 mô-đun cho 5 thành viên (`ban-moi`)**, tổ chức gọn trong **7 tệp** (`671` dòng tổng / `605` dòng lệnh thực tế trong thư mục `main/`), sử dụng **5 bậc tốc độ** (`5,93 Mbps → 25 kbps`), đã kiểm chứng thực tế trên mạch ESP32-WROOM-32 qua **11 mốc độ dài dây từ `0,2 m` đến `47 m`** chia thành 2 khoảng hoạt động rõ rệt: **`0,2–8 m`** đạt **`4,47–4,78 Mbps`** (`P0_6M_PAR`) và **`> 8 m` đến `47 m`** ổn định **`2,59–2,60 Mbps`** (`P1_3M_PAR`), toàn bộ Test 1 **10/10 PASS** và **`bad = 0`**.
-
-> **Hai phiên bản tách riêng trên kho lưu trữ này:**
-> - Nhánh **`ban-moi`** *(nhánh hiện tại)*: bản 5 mô-đun cho 5 thành viên (`671` dòng tổng / `605` dòng lệnh), 5 bậc tốc độ (`5,93 Mbps → 25 kbps`), 2 chế độ vật lý (`2BIT_PAR` và `DIFF_MAJ5`), đã đo thực tế **11 mốc (`0,2–47 m`)** đạt **4,78 Mbps** ở dây ngắn (`0,2–8 m`) và **2,60 Mbps** ở dây dài (`> 8 m` đến `47 m`), `0 BAD`.
-> - Nhánh **`ban-cu`** *(và `main`)*: bản tối ưu hiệu năng đầy đủ 14 tệp (`3.205` dòng tổng), 8 bậc tốc độ (`14,55 Mbps → 25 kbps`), đạt **11,95–12,88 Mbps** trên dây ngắn kèm bộ báo cáo đo thực tế 12 mốc (`0,2–46 m`).
+Giao thức truyền thông 2 dây thích nghi (`A2W-Link`) giữa hai nhân CPU trên bo mạch **ESP32-WROOM-32** (không dùng UART/SPI/I2C, không dùng linh kiện điện tử bổ sung), tổ chức theo kiến trúc phân tầng gọn trong **7 tệp** thuộc thư mục `main/`, sử dụng **5 bậc tốc độ thích nghi** (`5,93 Mbps → 25 kbps`). Hệ thống đã được kiểm chứng thực tế qua **11 mốc chiều dài dây dẫn từ `0,2 m` đến `47 m`** chia thành 2 khoảng hoạt động rõ rệt: **`0,2–8 m`** đạt **`4,47–4,78 Mbps`** (`P0_6M_PAR`) và **`> 8 m` đến `47 m`** ổn định **`2,59–2,60 Mbps`** (`P1_3M_PAR`), toàn bộ Test 1 **10/10 PASS** và **`bad = 0`**.
 
 ---
 
@@ -17,7 +13,7 @@
 | 3 | **Lâm Thế Anh Phúc** | **17,5%** | `main/link.h`, `main/frame.c` | 125 | 106 | Kiến trúc giao diện 5 mô-đun, cấu trúc khung 10 B, xáo trộn XOR, CRC-8 DRAM & ROM CRC-32 |
 | 4 | **Bùi Minh Nghĩa** | **17,5%** | `main/rx_task.c` | 87 | 80 | Phía thu (Core 1 — `Rx Task`): nhận khung, chống trùng gói, phục hồi nóng Hot-Plug & Watchdog |
 | 5 | **Nguyễn Như Huy** | **17,5%** | `main/main.c`, `main/CMakeLists.txt` | 111 | 101 | Tích hợp hệ thống, cấu hình biên dịch và bộ chương trình kiểm thử Test 1/2/3 |
-| | **Tổng cộng** | **100%** | **7 tệp trong `main/`** | **671** | **605** | **Giảm 79% số dòng so với bản cũ (`3.205` dòng / 14 tệp)** |
+| | **Tổng cộng** | **100%** | **7 tệp trong `main/`** | **671** | **605** | **Hoàn thiện mã nguồn, thực nghiệm và bộ tài liệu nộp bài tập lớn** |
 
 ### Chi tiết phần việc của từng thành viên
 
@@ -88,14 +84,9 @@
 - Mở **ESP-IDF Terminal** và chạy:
 
 ```powershell
+git clone https://github.com/Nmh0610/Nhung.git
+cd Nhung
 idf.py set-target esp32
 idf.py build
 idf.py -p COM3 flash monitor
-```
-
-- Chuyển qua lại giữa hai bản bằng Git:
-
-```powershell
-git checkout ban-cu    # Bản đầy đủ 8 bậc tốc độ (12,88 Mbps + 12 mốc đo thực tế)
-git checkout ban-moi   # Bản 5 mô-đun chia 5 người (~605 dòng lệnh, 4,78 Mbps ở 0,2 m)
 ```
