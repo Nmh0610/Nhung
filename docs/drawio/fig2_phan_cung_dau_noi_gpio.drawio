@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="app.diagrams.net" modified="2026-12-24T23:30:00.000Z" agent="draw.io" version="24.7.17" type="device">
+<mxfile host="app.diagrams.net" modified="2026-12-25T16:15:00.000Z" agent="draw.io" version="24.7.17" type="device">
   <diagram id="fig2" name="2. Đấu nối phần cứng &amp; Bank GPIO">
     <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="430" math="0" shadow="0">
       <root>
@@ -55,19 +55,19 @@
         <mxCell id="13" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="430" y="56" width="585" height="148" as="geometry"/>
         </mxCell>
-        <mxCell id="14" value="&lt;b&gt;Core 0 (Tx Task) — Nhóm thanh ghi GPIO_OUT1_REG (GPIO 32..39)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.5;align=left;verticalAlign=middle;fontFamily=Helvetica;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+        <mxCell id="14" value="&lt;b&gt;Core 0 (Tx Task) — Nhóm thanh ghi Bank 1 (GPIO 32..39)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.5;align=left;verticalAlign=middle;fontFamily=Helvetica;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
           <mxGeometry x="430" y="56" width="585" height="30" as="geometry"/>
         </mxCell>
-        <mxCell id="15" value="• &lt;b&gt;GPIO 32 = bit 0, GPIO 33 = bit 1:&lt;/b&gt; ghi đồng thời hai dây bằng một lệnh:&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;code&gt;fast_write_reg(GPIO_OUT1_REG, sym);&lt;/code&gt; (không lệch pha hai dây)&lt;br/&gt;• Tách biệt khỏi nhóm chân GPIO 0..31 (UART/Flash), tránh xung đột truy cập đa nhân.&lt;br/&gt;• Ghi theo chuỗi ống lệnh (pipeline) đáp ứng chu kỳ ký tự &lt;b&gt;137,5 ns&lt;/b&gt; (33 chu kỳ CPU)." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#000000;fontSize=11.3;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="15" value="• &lt;b&gt;GPIO 32 = bit 0, GPIO 33 = bit 1:&lt;/b&gt; ghi đồng thời hai dây bằng một lệnh:&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;code&gt;REG_WRITE(GPIO_OUT1_REG, s &amp;amp; 3U);&lt;/code&gt; (không lệch pha hai dây)&lt;br/&gt;• Tách biệt hoàn toàn khỏi Bank 0 (UART0/Flash), tránh xung đột đa nhân.&lt;br/&gt;• Chu kỳ ký tự nhanh nhất &lt;b&gt;337,5 ns&lt;/b&gt; (81 chu kỳ CPU, dự phòng định thời &amp;gt; 4 lần)." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#000000;fontSize=11.3;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="442" y="92" width="560" height="106" as="geometry"/>
         </mxCell>
         <mxCell id="16" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.5;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="430" y="226" width="585" height="154" as="geometry"/>
         </mxCell>
-        <mxCell id="17" value="&lt;b&gt;Core 1 (Rx Task) — Nhóm thanh ghi GPIO_IN_REG (GPIO 0..31)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.5;align=left;verticalAlign=middle;fontFamily=Helvetica;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+        <mxCell id="17" value="&lt;b&gt;Core 1 (Rx Task) — Nhóm thanh ghi Bank 0 (GPIO 0..31)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.5;align=left;verticalAlign=middle;fontFamily=Helvetica;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
           <mxGeometry x="430" y="226" width="585" height="30" as="geometry"/>
         </mxCell>
-        <mxCell id="18" value="• &lt;b&gt;GPIO 25, 26 nằm liền kề:&lt;/b&gt; đọc đồng thời 2 bit bằng một lệnh đọc 32-bit:&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;code&gt;sym = (fast_read_reg(GPIO_IN_REG) &amp;gt;&amp;gt; 25) &amp;amp; 0x3U;&lt;/code&gt;&lt;br/&gt;• Vòng lặp thu 4 ký tự cân bằng chu kỳ (phân tán lưu bộ đệm và tăng con trỏ đều 4 ký tự).&lt;br/&gt;• Đáp ứng tốc độ bit thô tới &lt;b&gt;14,55 Mbps&lt;/b&gt; ở CPU 240 MHz (bội số bus APB 80 MHz)." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#000000;fontSize=11.3;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="18" value="• &lt;b&gt;GPIO 25, 26 liền kề:&lt;/b&gt; đọc đồng thời hai dây bằng một lệnh đọc 32-bit:&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;code&gt;(REG_READ(GPIO_IN_REG) &amp;gt;&amp;gt; 25) &amp;amp; 3U&lt;/code&gt;&lt;br/&gt;• Chuyển hướng thu/phát an toàn qua thanh ghi nguyên tử &lt;code&gt;out_w1ts / out_w1tc&lt;/code&gt;.&lt;br/&gt;• Đáp ứng tốc độ bit thô tới &lt;b&gt;5,93 Mbps&lt;/b&gt; (bội số bus APB 80 MHz, 0 lệnh hợp ngữ)." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;fontColor=#000000;fontSize=11.3;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="442" y="262" width="560" height="112" as="geometry"/>
         </mxCell>
         <mxCell id="19" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.6;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">

@@ -1,36 +1,43 @@
-# ESP32-WROOM-32 Adaptive 2-Wire GPIO Link — Bản Tinh Gọn (`ban-moi`, ~500 dòng)
+# ESP32-WROOM-32 Adaptive 2-Wire GPIO Link — Bản 5 Mô-đun (`ban-moi`, ~600 dòng)
 
-Đây là **bản tinh gọn (`ban-moi`)** tối ưu tối đa độ ngắn gọn và dễ đọc của mã nguồn (chỉ còn **4 tệp**, **527 dòng tổng / 481 dòng lệnh** trong thư mục `main/`), hướng tới tốc độ hữu ích **4–5 Mbps** trên dây ngắn/trung bình và vẫn đáp ứng đầy đủ mọi yêu cầu của đề bài.
+Đây là **bản rút gọn chia 5 mô-đun cho 5 thành viên (`ban-moi`)**, tổ chức gọn trong **7 tệp** (`606` dòng tổng / `542` dòng lệnh thực tế trong thư mục `main/`), sử dụng **5 bậc tốc độ** (`5,93 Mbps → 25 kbps`) hướng tới tốc độ hữu ích **4–5 Mbps** và đáp ứng đầy đủ yêu cầu đề bài.
 
-> **Hai phiên bản trên kho lưu trữ này:**
-> - Nhánh **`ban-moi`** *(nhánh hiện tại)*: bản tinh gọn **4 tệp** (`527` dòng tổng / `481` dòng lệnh), 5 bậc tốc độ (`5,93 Mbps → 25 kbps`), 2 chế độ vật lý (`2BIT_PAR` và `DIFF_MAJ5`), mục tiêu Goodput **4–5 Mbps**.
-> - Nhánh **`ban-cu`** *(và `main`)*: bản hiệu năng cao đầy đủ **14 tệp** (`3.205` dòng tổng), 8 bậc tốc độ (`14,55 Mbps → 25 kbps`), đạt **11,95–12,88 Mbps** trên dây ngắn kèm bộ báo cáo đo 12 mốc (`0,2–46 m`).
+> **Hai phiên bản tách riêng trên kho lưu trữ này:**
+> - Nhánh **`ban-moi`** *(nhánh hiện tại)*: bản 5 mô-đun cho 5 thành viên (`606` dòng tổng / `542` dòng lệnh), 5 bậc tốc độ (`5,93 Mbps → 25 kbps`), 2 chế độ vật lý (`2BIT_PAR` và `DIFF_MAJ5`), kèm bộ tài liệu mô tả đặc tả giao thức và báo cáo thực nghiệm bản 5 bậc tốc độ.
+> - Nhánh **`ban-cu`** *(và `main`)*: bản tối ưu hiệu năng đầy đủ 14 tệp (`3.205` dòng tổng), 8 bậc tốc độ (`14,55 Mbps → 25 kbps`), đạt **11,95–12,88 Mbps** trên dây ngắn kèm bộ báo cáo đo thực tế 12 mốc (`0,2–46 m`).
 
 ---
 
-## 1. Cấu Trúc Thư Mục `main/` (4 tệp — 527 dòng tổng)
+## 1. Phân Chia 5 Mô-đun Cho 5 Thành Viên (`main/`)
 
-| Tệp | Tổng dòng | Dòng lệnh | Vai trò |
-|---|---:|---:|---|
-| `main/CMakeLists.txt` | 5 | 5 | Đăng ký 2 tệp nguồn `main.c`, `link.c` với ESP-IDF |
-| `main/link.h` | 20 | 16 | Giao diện lập trình tối giản (`link_init`, `link_wait`, `link_send`, `link_get_info`) |
-| `main/link.c` | 396 | 364 | Toàn bộ tầng vật lý (GPIO thanh ghi, Preamble+SFD, `2BIT_PAR` & `DIFF_MAJ5`), đóng khung Header-Only + ROM CRC-8/CRC-32 + XOR, `Tx Task` (Core 0) và `Rx Task` (Core 1) tách biệt RAM, Training, ARQ, SAR, Step-Down/Step-Up và Hot-Plug |
-| `main/main.c` | 106 | 96 | Tự động chạy Test 1 (10 mẫu nhị phân biên), Test 2 (đo Goodput 5 s) và Test 3 (Live Stream & Hot-Plug) |
-| **Tổng cộng** | **527** | **481** | **Giảm 83,5% số dòng so với bản đầy đủ** |
+| Thành viên | Tệp phụ trách | Tổng dòng | Dòng lệnh | Vai trò chính |
+|---|---|---:|---:|---|
+| **Người 1** | `main/phy.c` | 162 | 147 | Tầng vật lý (GPIO thanh ghi, 5 bậc tốc độ, Preamble+SFD, `2BIT_PAR` 50% & `DIFF_MAJ5` 5 mẫu) |
+| **Người 2** | `main/link.h` + `main/frame.c` | 112 | 94 | Giao diện chung, khung Header 10 B (6 khung điều khiển không tải), xáo trộn XOR, ROM CRC-8 & CRC-32 |
+| **Người 3** | `main/tx_task.c` | 134 | 120 | Phía phát (Core 0 — `s_tx` tách biệt), Training 2 khung/bậc, SAR, Stop-and-Wait ARQ, Step-Down & Step-Up 15 s |
+| **Người 4** | `main/rx_task.c` | 87 | 80 | Phía thu (Core 1 — `s_rx` tách biệt), chống trùng gói (`exp_seq - 1`), Hot-Plug timeout 400 ms, Watchdog yield |
+| **Người 5** | `main/main.c` + `main/CMakeLists.txt` | 111 | 101 | Tích hợp hệ thống, Test 1 (10 mẫu nhị phân biên), Test 2 (Goodput 5 s), Test 3 (Live & Hot-Plug) |
+| **Tổng cộng** | **7 tệp** | **606** | **542** | **Giảm 81% số dòng so với bản cũ** |
 
 ## 2. Thang 5 Bậc Tốc Độ Thích Nghi
 
-| ID | Tên Profile | Chế độ PHY | `T_sym` | Tải tối đa | Tốc độ thô | Bậc ACK |
-|---:|---|---|---:|---:|---:|---|
-| 0 | `P0_6M_PAR` | Song song 2-bit (50%) | `337,5 ns` | `8192 B` | 5,93 Mbps | `P1` (3M) |
-| 1 | `P1_3M_PAR` | Song song 2-bit (50%) | `675,0 ns` | `4096 B` | 2,96 Mbps | `P2` (1M) |
-| 2 | `P2_1M_PAR` | Song song 2-bit (50%) | `2,00 µs` | `1024 B` | 1,00 Mbps | `P3` (200k) |
-| 3 | `P3_200K_DIFF` | Giả vi sai 5 mẫu | `5,00 µs` | `256 B` | 200 kbps | `P4` (25k) |
-| 4 | `P4_25K_BASE` | Giả vi sai 5 mẫu | `40,0 µs` | `64 B` | 25 kbps | `P4` (25k) |
+| ID | Tên Profile | Chế độ PHY | `T_sym` | Tải tối đa | Tốc độ thô | Bậc ACK | Trần dây (`η_max`) |
+|---:|---|---|---:|---:|---:|---|---:|
+| 0 | `P0_6M_PAR` | Song song 2-bit (50%) | `337,5 ns` | `8192 B` | 5,93 Mbps | `P1` (3M) | 5,86 Mbps (98,9%) |
+| 1 | `P1_3M_PAR` | Song song 2-bit (50%) | `675,0 ns` | `4096 B` | 2,96 Mbps | `P2` (1M) | 2,91 Mbps (98,1%) |
+| 2 | `P2_1M_PAR` | Song song 2-bit (50%) | `2,00 µs` | `1024 B` | 1,00 Mbps | `P3` (200k) | 0,92 Mbps (92,3%) |
+| 3 | `P3_200K_DIFF` | Giả vi sai 5 mẫu | `5,00 µs` | `256 B` | 200 kbps | `P4` (25k) | 141,2 kbps (70,6%) |
+| 4 | `P4_25K_BASE` | Giả vi sai 5 mẫu | `40,0 µs` | `64 B` | 25 kbps | `P4` (25k) | 17,7 kbps (70,7%) |
 
-## 3. Đấu Nối Phần Cứng và Nạp Chương Trình
+## 3. Tài Liệu Kèm Theo (`docs/`)
 
-- Nối trực tiếp 2 dây dẫn: **`GPIO 32 ↔ GPIO 25`** (`W0`) và **`GPIO 33 ↔ GPIO 26`** (`W1`), không sử dụng linh kiện điện tử bổ sung và không dùng ngoại vi truyền thông chuyên dụng.
+- **Tài liệu mô tả thiết kế giao thức & cơ chế thích nghi:** [`docs/Tai_Lieu_Mo_Ta_Thiet_Ke_Giao_Thuc_Va_Co_Che_Thich_Nghi.docx`](docs/Tai_Lieu_Mo_Ta_Thiet_Ke_Giao_Thuc_Va_Co_Che_Thich_Nghi.docx) và [`docs/DESIGN.md`](docs/DESIGN.md).
+- **Báo cáo kết quả thực nghiệm (để sẵn khung điền số liệu đo):** [`docs/Bao_Cao_Ket_Qua_Thuc_Nghiem_HUST.docx`](docs/Bao_Cao_Ket_Qua_Thuc_Nghiem_HUST.docx).
+- **Bộ 12 sơ đồ kỹ thuật đen trắng:** thư mục `docs/drawio/` và ảnh PNG độ phân giải 300 DPI tại `docs/drawio/png/`.
+
+## 4. Đấu Nối Phần Cứng và Nạp Chương Trình
+
+- Nối trực tiếp 2 dây dẫn: **`GPIO 32 ↔ GPIO 25`** (`W0`) và **`GPIO 33 ↔ GPIO 26`** (`W1`), không dùng linh kiện điện tử bổ sung và không dùng ngoại vi truyền thông chuyên dụng.
 - Mở **ESP-IDF Terminal** và chạy:
 
 ```powershell
@@ -39,9 +46,9 @@ idf.py build
 idf.py -p COM3 flash monitor
 ```
 
-- Chuyển nhanh giữa hai phiên bản bằng Git:
+- Chuyển qua lại giữa hai bản bằng Git:
 
 ```powershell
-git checkout ban-cu    # Chuyển về bản đầy đủ 8 bậc tốc độ (12,88 Mbps)
-git checkout ban-moi   # Chuyển sang bản tinh gọn ~500 dòng (4-5 Mbps)
+git checkout ban-cu    # Bản đầy đủ 8 bậc tốc độ (12,88 Mbps + 12 mốc đo thực tế)
+git checkout ban-moi   # Bản 5 mô-đun chia 5 người (~600 dòng, 5 bậc tốc độ)
 ```

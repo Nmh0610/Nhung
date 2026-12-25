@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="app.diagrams.net" modified="2026-12-24T23:30:00.000Z" agent="draw.io" version="24.7.17" type="device">
+<mxfile host="app.diagrams.net" modified="2026-12-25T16:15:00.000Z" agent="draw.io" version="24.7.17" type="device">
   <diagram id="fig10" name="10. Sơ đồ đo dây dài Cat5e">
     <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="560" math="0" shadow="0">
       <root>
@@ -131,7 +131,7 @@
         <mxCell id="33" value="&lt;b&gt;Chiều dài tín hiệu: 4 × L&lt;/b&gt;&lt;br/&gt;Với một đoạn cáp 25 m có thể đo các mốc&lt;br/&gt;&lt;b&gt;25 m (1×), 50 m (2×) và 100 m (4×)&lt;/b&gt;&lt;br/&gt;phục vụ khảo sát miền dây dài." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10.3;strokeWidth=1.4;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="720" y="368" width="284" height="92" as="geometry"/>
         </mxCell>
-        <mxCell id="34" value="&lt;b&gt;Lưu ý bố trí dây:&lt;/b&gt; Khi đo với cáp dài, cần trải cáp thẳng hoặc thành vòng rộng trên sàn (tránh cuộn chặt nhiều lớp sát nhau) để hạn chế tự cảm ký sinh cuộn dây (L&lt;sub&gt;cuộn&lt;/sub&gt;) và điện dung ghép giữa các lớp dây; các mối nối đầu xa cần được bọc cách điện." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10.8;strokeWidth=1.4;align=center;verticalAlign=middle;fontFamily=Helvetica;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+        <mxCell id="34" value="&lt;b&gt;Lưu ý bố trí dây:&lt;/b&gt; Khi đo với cáp dài, cần trải cáp thẳng hoặc thành vòng rộng trên sàn (tránh cuộn chặt nhiều lớp sát nhau) để hạn chế tự cảm ký sinh cuộn dây và điện dung ghép giữa các lớp dây; các mối nối đầu xa cần được bọc cách điện." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10.8;strokeWidth=1.4;align=center;verticalAlign=middle;fontFamily=Helvetica;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
           <mxGeometry x="20" y="492" width="1000" height="52" as="geometry"/>
         </mxCell>
       </root>
