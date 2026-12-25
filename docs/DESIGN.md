@@ -38,7 +38,7 @@
 
 ![Giản đồ tổng thể Preamble 5 xung, SFD 3H, khoảng nghỉ tiêu đề và phản hồi ACK](drawio/png/fig5_gian_do_preamble_sfd.png)
 
-- **Preamble + SFD (15 × H):** gồm 1H nghỉ mức 00, 5 xung vuông huấn luyện 1H/1L và 1 xung định giới SFD dài 3H mức 11 + 1H mức 00 phát đồng pha trên cả hai dây. Bên thu xác nhận tối thiểu 2 xung huấn luyện và khóa mốc bắt đầu dữ liệu theo trung điểm cạnh lên và cạnh xuống của xung SFD: t_data0 = t_SFD + 4H + (w_SFD − 3H)/2.
+- **Preamble + SFD (15 × H):** gồm 1H nghỉ mức 00, 5 xung vuông huấn luyện 1H/1L và 1 xung định giới SFD dài 3H mức 11 + 1H mức 00 phát đồng pha trên cả hai dây. Bên thu lấy trung bình tối đa 4 cạnh lên hợp lệ gần nhất để giảm rung pha và xác định mốc bắt đầu dữ liệu t_data0 = t_SFD + 4H.
 - **Hai chế độ truyền dẫn:**
   - Song song 2 bit/ký tự (P0–P2): lấy 1 mẫu tại chính giữa chu kỳ ký tự (50%·T_sym).
   - Giả vi sai 1 bit lọc đa số 5 mẫu (P3–P4): mã hóa ngược pha (01/10), cộng điểm 5 mẫu đối xứng (±2·T_sym/8), bỏ qua mẫu đồng pha 00/11 và lọc 3 lần đọc liên tiếp trên cạnh Preamble.
@@ -62,7 +62,7 @@
 3. **CONNECTED:**
    - **Hạ bậc (Step-Down):** Khi một khung gặp lỗi 2 lần liên tiếp (quá giờ chờ ACK hoặc nhận NACK), hạ xuống bậc chậm hơn liền kề (chuyển trực tiếp qua CFG hoặc đồng bộ lại qua SEARCH nếu cần chia lại cỡ mảnh).
    - **Thử nâng bậc (Step-Up):** Khi đang ở bậc chậm hơn P0 và ổn định đủ 15 giây, chủ động gửi PROBE thử bậc cao hơn liền kề (2 khung 128 B); nếu đạt 2/2 thì gửi CFG nâng tốc độ.
-   - **Điều phối nghỉ định kỳ:** Cứ sau 1,5 giây, hai bên phối hợp nghỉ ngắn 2–3 ms qua cờ báo trong khung ACK để nuôi bộ định thời giám sát hệ thống.
+   - **Điều phối nghỉ định kỳ:** Cứ sau 1,5 giây, hai bên phối hợp nghỉ ngắn đồng bộ (bên thu 2 ms, bên phát 5 ms) qua cờ báo trong khung ACK để nuôi bộ định thời giám sát hệ thống.
 
 ---
 

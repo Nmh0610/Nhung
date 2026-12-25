@@ -62,7 +62,7 @@
         <mxCell id="17" value="&lt;b&gt;Tầng đóng khung và kiểm lỗi&lt;/b&gt;&lt;br/&gt;Kiểm tra Sync + CRC-8 trong t&lt;sub&gt;gap&lt;/sub&gt;, kiểm tra CRC-32 và giải XOR" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11.5;strokeWidth=1.3;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="627" y="262" width="351" height="68" as="geometry"/>
         </mxCell>
-        <mxCell id="18" value="&lt;b&gt;Tầng vật lý 2 dây&lt;/b&gt;&lt;br/&gt;Khóa cạnh SFD theo trung điểm, lấy mẫu giữa ký tự / lọc 5 mẫu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11.5;strokeWidth=1.3;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="18" value="&lt;b&gt;Tầng vật lý 2 dây&lt;/b&gt;&lt;br/&gt;Khóa Preamble/SFD 4 cạnh lên, lấy mẫu tâm 50% / lọc 5 mẫu" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11.5;strokeWidth=1.3;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="627" y="346" width="351" height="70" as="geometry"/>
         </mxCell>
         <mxCell id="19" value="" style="endArrow=classic;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.6;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
