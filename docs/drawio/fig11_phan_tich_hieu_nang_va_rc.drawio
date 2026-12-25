@@ -1,45 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <mxfile host="app.diagrams.net" modified="2026-12-25T16:15:00.000Z" agent="draw.io" version="24.7.17" type="device">
-  <diagram id="fig11" name="11. Khung đặc tuyến 5 Profile &amp; Ngân sách 8 KB">
-    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="585" math="0" shadow="0">
+  <diagram id="fig11" name="11. Đặc tuyến Goodput thực đo &amp; Ngân sách 8 KB">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1040" pageHeight="595" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="2" value="&lt;b&gt;(a) Đặc tuyến trần Goodput lý thuyết theo 5 bậc tốc độ (P0–P4) và khung điền đường cong đo thực tế&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=13.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxCell id="2" value="&lt;b&gt;(a) Đặc tuyến Goodput đo thực tế theo chiều dài dây dẫn (11 mốc: 0,2 m – 47 m) và trần 5 bậc tốc độ&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=13.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="10" y="8" width="1020" height="26" as="geometry"/>
         </mxCell>
         <mxCell id="3" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.4;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="92" y="44" width="908" height="260" as="geometry"/>
+          <mxGeometry x="92" y="44" width="908" height="264" as="geometry"/>
         </mxCell>
-        <mxCell id="4" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.0;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;dashed=1;dashPattern=6 4;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+        <mxCell id="4" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.6;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;dashed=1;dashPattern=5 3;labelBackgroundColor=#ffffff;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="432" y="44" as="sourcePoint"/>
-            <mxPoint x="432" y="304" as="targetPoint"/>
+            <mxPoint x="557" y="44" as="sourcePoint"/>
+            <mxPoint x="557" y="308" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
         <mxCell id="5" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.0;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;dashed=1;dashPattern=6 4;labelBackgroundColor=#ffffff;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="712" y="44" as="sourcePoint"/>
-            <mxPoint x="712" y="304" as="targetPoint"/>
+            <mxPoint x="822" y="44" as="sourcePoint"/>
+            <mxPoint x="822" y="308" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
         <mxCell id="6" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.0;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;dashed=1;dashPattern=6 4;labelBackgroundColor=#ffffff;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="852" y="44" as="sourcePoint"/>
-            <mxPoint x="852" y="304" as="targetPoint"/>
+            <mxPoint x="912" y="44" as="sourcePoint"/>
+            <mxPoint x="912" y="308" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="7" value="&lt;b&gt;Miền dây ngắn – vừa&lt;/b&gt;&lt;br/&gt;P0_6M_PAR (trần dây 5,86 Mbps)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.8;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="96" y="48" width="330" height="34" as="geometry"/>
+        <mxCell id="7" value="&lt;b&gt;Khoảng 1: Dây ngắn – vừa (0,2 – 8 m)&lt;/b&gt;&lt;br/&gt;Ổn định P0_6M_PAR (đo: 4,62–4,75 Mbps | trần dây: 5,86 Mbps)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.6;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="98" y="48" width="452" height="34" as="geometry"/>
         </mxCell>
-        <mxCell id="8" value="&lt;b&gt;Miền dây dài&lt;/b&gt;&lt;br/&gt;P1_3M_PAR (trần dây 2,91 Mbps)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.8;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="436" y="48" width="270" height="34" as="geometry"/>
+        <mxCell id="8" value="&lt;b&gt;Khoảng 2: Dây dài (&amp;gt; 8 m, đo đến 47 m)&lt;/b&gt;&lt;br/&gt;Ổn định P1_3M_PAR (đo: 2,59–2,60 Mbps)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="561" y="48" width="260" height="34" as="geometry"/>
         </mxCell>
-        <mxCell id="9" value="&lt;b&gt;Dây rất dài&lt;/b&gt;&lt;br/&gt;P2_1M (0,92M)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.6;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="716" y="48" width="132" height="34" as="geometry"/>
+        <mxCell id="9" value="&lt;b&gt;Dự phòng&lt;/b&gt;&lt;br/&gt;P2 (0,92M)" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.1;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="824" y="48" width="86" height="34" as="geometry"/>
         </mxCell>
-        <mxCell id="10" value="&lt;b&gt;Siêu dài / BASE&lt;/b&gt;&lt;br/&gt;P3 (141k) → P4" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.6;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="856" y="48" width="140" height="34" as="geometry"/>
+        <mxCell id="10" value="&lt;b&gt;Siêu dài&lt;/b&gt;&lt;br/&gt;P3→P4" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.1;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="914" y="48" width="86" height="34" as="geometry"/>
         </mxCell>
         <mxCell id="11" value="&lt;b&gt;6 Mbps&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
           <mxGeometry x="10" y="102" width="76" height="18" as="geometry"/>
@@ -51,152 +51,217 @@
           </mxGeometry>
         </mxCell>
         <mxCell id="13" value="&lt;b&gt;5 Mbps&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="10" y="131" width="76" height="18" as="geometry"/>
+          <mxGeometry x="10" y="132" width="76" height="18" as="geometry"/>
         </mxCell>
         <mxCell id="14" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=0.5;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;dashed=1;dashPattern=3 4;labelBackgroundColor=#ffffff;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="92" y="140" as="sourcePoint"/>
-            <mxPoint x="1000" y="140" as="targetPoint"/>
+            <mxPoint x="92" y="141" as="sourcePoint"/>
+            <mxPoint x="1000" y="141" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
         <mxCell id="15" value="&lt;b&gt;4 Mbps&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="10" y="161" width="76" height="18" as="geometry"/>
+          <mxGeometry x="10" y="162" width="76" height="18" as="geometry"/>
         </mxCell>
         <mxCell id="16" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=0.5;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;dashed=1;dashPattern=3 4;labelBackgroundColor=#ffffff;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="92" y="170" as="sourcePoint"/>
-            <mxPoint x="1000" y="170" as="targetPoint"/>
+            <mxPoint x="92" y="171" as="sourcePoint"/>
+            <mxPoint x="1000" y="171" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
         <mxCell id="17" value="&lt;b&gt;3 Mbps&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="10" y="190" width="76" height="18" as="geometry"/>
+          <mxGeometry x="10" y="193" width="76" height="18" as="geometry"/>
         </mxCell>
         <mxCell id="18" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=0.5;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;dashed=1;dashPattern=3 4;labelBackgroundColor=#ffffff;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="92" y="199" as="sourcePoint"/>
-            <mxPoint x="1000" y="199" as="targetPoint"/>
+            <mxPoint x="92" y="202" as="sourcePoint"/>
+            <mxPoint x="1000" y="202" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
         <mxCell id="19" value="&lt;b&gt;2 Mbps&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="10" y="220" width="76" height="18" as="geometry"/>
+          <mxGeometry x="10" y="223" width="76" height="18" as="geometry"/>
         </mxCell>
         <mxCell id="20" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=0.5;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;dashed=1;dashPattern=3 4;labelBackgroundColor=#ffffff;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="92" y="229" as="sourcePoint"/>
-            <mxPoint x="1000" y="229" as="targetPoint"/>
+            <mxPoint x="92" y="232" as="sourcePoint"/>
+            <mxPoint x="1000" y="232" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
         <mxCell id="21" value="&lt;b&gt;1 Mbps&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="10" y="249" width="76" height="18" as="geometry"/>
+          <mxGeometry x="10" y="253" width="76" height="18" as="geometry"/>
         </mxCell>
         <mxCell id="22" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=0.5;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;dashed=1;dashPattern=3 4;labelBackgroundColor=#ffffff;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="92" y="258" as="sourcePoint"/>
-            <mxPoint x="1000" y="258" as="targetPoint"/>
+            <mxPoint x="92" y="262" as="sourcePoint"/>
+            <mxPoint x="1000" y="262" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
         <mxCell id="23" value="&lt;b&gt;0 Mbps&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=right;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.5;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="10" y="279" width="76" height="18" as="geometry"/>
+          <mxGeometry x="10" y="283" width="76" height="18" as="geometry"/>
         </mxCell>
         <mxCell id="24" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=0.5;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;dashed=1;dashPattern=3 4;labelBackgroundColor=#ffffff;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="92" y="288" as="sourcePoint"/>
-            <mxPoint x="1000" y="288" as="targetPoint"/>
+            <mxPoint x="92" y="292" as="sourcePoint"/>
+            <mxPoint x="1000" y="292" as="targetPoint"/>
           </mxGeometry>
         </mxCell>
-        <mxCell id="25" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=2.0;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;dashed=1;dashPattern=6 4;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+        <mxCell id="25" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;dashed=1;dashPattern=6 4;labelBackgroundColor=#ffffff;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="104" y="115" as="sourcePoint"/>
-            <mxPoint x="992" y="287" as="targetPoint"/>
+            <mxPoint x="102" y="115" as="sourcePoint"/>
+            <mxPoint x="992" y="291" as="targetPoint"/>
             <Array as="points">
-              <mxPoint x="432" y="115"/>
-              <mxPoint x="432" y="202"/>
-              <mxPoint x="712" y="202"/>
-              <mxPoint x="712" y="261"/>
-              <mxPoint x="852" y="261"/>
-              <mxPoint x="852" y="284"/>
-              <mxPoint x="926" y="284"/>
-              <mxPoint x="926" y="287"/>
+              <mxPoint x="557" y="115"/>
+              <mxPoint x="557" y="204"/>
+              <mxPoint x="822" y="204"/>
+              <mxPoint x="822" y="264"/>
+              <mxPoint x="912" y="264"/>
+              <mxPoint x="912" y="288"/>
+              <mxPoint x="958" y="288"/>
+              <mxPoint x="958" y="291"/>
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="26" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.0;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=50;" vertex="1" parent="1">
-          <mxGeometry x="117" y="142" width="10" height="10" as="geometry"/>
-        </mxCell>
-        <mxCell id="27" value="&lt;b&gt;Đã đo 0,2 m: 4,72–4,78 Mbps (P0_6M_PAR)&lt;/b&gt;&lt;br/&gt;&lt;i&gt;[Cập nhật tiếp các mốc 0,4 m – 46 m sau khi đo]&lt;/i&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=9.3;strokeWidth=1.2;align=center;verticalAlign=middle;fontFamily=Helvetica;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
-          <mxGeometry x="134" y="137" width="276" height="46" as="geometry"/>
-        </mxCell>
-        <mxCell id="28" value="&lt;b&gt;Trần dây P0: 5,86 Mbps&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;fontColor=#000000;fontSize=9.2;strokeWidth=1.4;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="162" y="95" width="194" height="18" as="geometry"/>
-        </mxCell>
-        <mxCell id="29" value="&lt;b&gt;Trần dây P1: 2,91 Mbps&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;fontColor=#000000;fontSize=9.2;strokeWidth=1.4;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="472" y="182" width="194" height="18" as="geometry"/>
-        </mxCell>
-        <mxCell id="30" value="&lt;b&gt;P2: 0,92 Mbps&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.0;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="724" y="241" width="110" height="18" as="geometry"/>
-        </mxCell>
-        <mxCell id="31" value="&lt;b&gt;P3→P4 (BASE)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.0;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="864" y="260" width="120" height="18" as="geometry"/>
-        </mxCell>
-        <mxCell id="32" value="&lt;b&gt;0,2 m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.6;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="98" y="308" width="48" height="16" as="geometry"/>
-        </mxCell>
-        <mxCell id="33" value="&lt;b&gt;1 m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.6;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="168" y="308" width="48" height="16" as="geometry"/>
-        </mxCell>
-        <mxCell id="34" value="&lt;b&gt;4 m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.6;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="243" y="308" width="48" height="16" as="geometry"/>
-        </mxCell>
-        <mxCell id="35" value="&lt;b&gt;10 m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.6;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="318" y="308" width="48" height="16" as="geometry"/>
-        </mxCell>
-        <mxCell id="36" value="&lt;b&gt;15 m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.6;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="388" y="308" width="48" height="16" as="geometry"/>
-        </mxCell>
-        <mxCell id="37" value="&lt;b&gt;20 m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.6;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="458" y="308" width="48" height="16" as="geometry"/>
-        </mxCell>
-        <mxCell id="38" value="&lt;b&gt;30 m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.6;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="543" y="308" width="48" height="16" as="geometry"/>
-        </mxCell>
-        <mxCell id="39" value="&lt;b&gt;45 m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.6;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="633" y="308" width="48" height="16" as="geometry"/>
-        </mxCell>
-        <mxCell id="40" value="&lt;b&gt;~80 m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.6;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="753" y="308" width="48" height="16" as="geometry"/>
-        </mxCell>
-        <mxCell id="41" value="&lt;b&gt;&amp;gt;150 m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.6;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="898" y="308" width="48" height="16" as="geometry"/>
-        </mxCell>
-        <mxCell id="42" value="&lt;b&gt;Độ dài dây dẫn L (m) — Nét đứt: trần Goodput dây 5 bậc; chấm đen: mốc đã đo thực tế (0,2 m: 4,78 Mbps)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=10.0;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="92" y="326" width="908" height="18" as="geometry"/>
-        </mxCell>
-        <mxCell id="43" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.0;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;dashed=1;dashPattern=6 4;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+        <mxCell id="26" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=2.3;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;labelBackgroundColor=#ffffff;" edge="1" parent="1">
           <mxGeometry relative="1" as="geometry">
-            <mxPoint x="20" y="354" as="sourcePoint"/>
-            <mxPoint x="1020" y="354" as="targetPoint"/>
+            <mxPoint x="118" y="149" as="sourcePoint"/>
+            <mxPoint x="778" y="214" as="targetPoint"/>
+            <Array as="points">
+              <mxPoint x="170" y="149"/>
+              <mxPoint x="224" y="149"/>
+              <mxPoint x="278" y="149"/>
+              <mxPoint x="336" y="149"/>
+              <mxPoint x="396" y="157"/>
+              <mxPoint x="456" y="153"/>
+              <mxPoint x="516" y="151"/>
+              <mxPoint x="598" y="214"/>
+              <mxPoint x="678" y="214"/>
+            </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="44" value="&lt;b&gt;(b) Ngân sách thời gian đo thực tế cho một khung 8192 B ở bậc P0_6M_PAR (5,93 Mbps thô → 4,78 Mbps đo ở 0,2 m)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=13.0;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="10" y="362" width="1020" height="26" as="geometry"/>
+        <mxCell id="27" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.0;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="114" y="145" width="8" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="45" value="&lt;b&gt;Truyền tải dữ liệu 8192 B trên dây: 11.078 µs (80,7% tổng chu kỳ đo)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11.1;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="20" y="398" width="740" height="48" as="geometry"/>
+        <mxCell id="28" value="&lt;b&gt;0,2m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.4;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="96" y="311" width="44" height="15" as="geometry"/>
         </mxCell>
-        <mxCell id="46" value="&lt;b&gt;CPU &amp;amp; Yield (18,5%)&lt;/b&gt;&lt;br/&gt;~2.531 µs" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=9.6;strokeWidth=1.4;align=center;verticalAlign=middle;fontFamily=Helvetica;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
-          <mxGeometry x="760" y="398" width="178" height="48" as="geometry"/>
+        <mxCell id="29" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.0;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="166" y="145" width="8" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="47" value="&lt;b&gt;0,8%&lt;/b&gt;&lt;br/&gt;110 µs" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=9.4;strokeWidth=2.0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="938" y="398" width="82" height="48" as="geometry"/>
+        <mxCell id="30" value="&lt;b&gt;0,4m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.4;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="148" y="311" width="44" height="15" as="geometry"/>
         </mxCell>
-        <mxCell id="48" value="&lt;b&gt;1. Hiệu suất đường dây bậc P0 (98,9%)&lt;/b&gt;&lt;br/&gt;Với tải 8192 B, tổng chi phí Preamble+SFD (15,2 µs),&lt;br/&gt;Header 10 B, Gap (2,0 µs), CRC-32, Post (1,0 µs),&lt;br/&gt;Guard (47 µs) và ACK trên P1 (44 µs) chỉ chiếm&lt;br/&gt;&lt;b&gt;110 µs (0,8%)&lt;/b&gt;, cho trần dây &lt;b&gt;5,86 Mbps&lt;/b&gt;." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10.0;strokeWidth=1.2;align=left;verticalAlign=middle;fontFamily=Helvetica;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
-          <mxGeometry x="20" y="460" width="322" height="108" as="geometry"/>
+        <mxCell id="31" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.0;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="220" y="145" width="8" height="8" as="geometry"/>
         </mxCell>
-        <mxCell id="49" value="&lt;b&gt;2. Chi phí xử lý CPU thực đo (18,5%)&lt;/b&gt;&lt;br/&gt;Gồm xáo trộn XOR, tính ROM CRC-32 trên hai nhân,&lt;br/&gt;tạo/đối chiếu PRBS 32 KB và nghỉ Watchdog (2/5 ms&lt;br/&gt;mỗi 1,5 s), tổng ≈ &lt;b&gt;2,53 ms / 8 KB&lt;/b&gt;, đưa Goodput&lt;br/&gt;thực tế đạt &lt;b&gt;4,72–4,78 Mbps&lt;/b&gt; (hiệu suất &lt;b&gt;80,6%&lt;/b&gt;)." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10.0;strokeWidth=1.2;align=left;verticalAlign=middle;fontFamily=Helvetica;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
-          <mxGeometry x="358" y="460" width="324" height="108" as="geometry"/>
+        <mxCell id="32" value="&lt;b&gt;1,0m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.4;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="202" y="311" width="44" height="15" as="geometry"/>
         </mxCell>
-        <mxCell id="50" value="&lt;b&gt;3. Dư địa định thời và độ ổn định&lt;/b&gt;&lt;br/&gt;Vòng đọc/ghi thanh ghi trải phẳng chỉ mất ~15 chu kỳ&lt;br/&gt;(dư &amp;gt; 5 lần so với 81 chu kỳ ở P0), đạt Training &lt;b&gt;15 ms&lt;/b&gt;,&lt;br/&gt;Test 1 &lt;b&gt;10/10 PASS&lt;/b&gt; và &lt;b&gt;570 khối 32 KB&lt;/b&gt; liên tục&lt;br/&gt;với &lt;b&gt;bad = 0, crc = 0, drop = 0&lt;/b&gt;." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=10.0;strokeWidth=1.2;align=left;verticalAlign=middle;fontFamily=Helvetica;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
-          <mxGeometry x="698" y="460" width="322" height="108" as="geometry"/>
+        <mxCell id="33" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.0;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="274" y="145" width="8" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="34" value="&lt;b&gt;1,4m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.4;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="256" y="311" width="44" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="35" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.0;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="332" y="145" width="8" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="36" value="&lt;b&gt;4,0m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.4;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="314" y="311" width="44" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="37" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.0;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="392" y="153" width="8" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="38" value="&lt;b&gt;5,5m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.4;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="374" y="311" width="44" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="39" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.0;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="452" y="149" width="8" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="40" value="&lt;b&gt;6,0m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.4;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="434" y="311" width="44" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="41" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.0;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="512" y="147" width="8" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="42" value="&lt;b&gt;7,5m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.4;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="494" y="311" width="44" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="43" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.0;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="594" y="210" width="8" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="44" value="&lt;b&gt;8,5m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.4;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="576" y="311" width="44" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="45" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.0;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="674" y="210" width="8" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="46" value="&lt;b&gt;9,5m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.4;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="656" y="311" width="44" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="47" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#000000;strokeColor=#000000;fontColor=#000000;fontSize=12;strokeWidth=1.0;align=center;verticalAlign=middle;fontFamily=Helvetica;arcSize=50;" vertex="1" parent="1">
+          <mxGeometry x="774" y="210" width="8" height="8" as="geometry"/>
+        </mxCell>
+        <mxCell id="48" value="&lt;b&gt;47m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.4;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="756" y="311" width="44" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="49" value="&lt;i&gt;~8m&lt;/i&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.2;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="533" y="311" width="48" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="50" value="&lt;b&gt;&amp;gt;60m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.4;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="840" y="311" width="54" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="51" value="&lt;b&gt;&amp;gt;150m&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.4;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="928" y="311" width="64" height="15" as="geometry"/>
+        </mxCell>
+        <mxCell id="52" value="Trần dây P0: 5,86 Mbps" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;fontColor=#000000;fontSize=8.8;strokeWidth=1.4;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="120" y="97" width="178" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="53" value="&lt;b&gt;Đo thực tế (0,2–7,5 m): 4,47–4,75 Mbps&lt;/b&gt;&lt;br/&gt;Hiệu suất 75,4–80,1% • &lt;b&gt;0 BAD&lt;/b&gt; (Test 1: 10/10)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=8.8;strokeWidth=1.1;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="146" y="161" width="232" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="54" value="&lt;b&gt;Ngưỡng chuyển bậc&lt;/b&gt;&lt;br/&gt;L ≈ 8 m (P0 → P1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=8.6;strokeWidth=1.2;align=center;verticalAlign=middle;fontFamily=Helvetica;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="489" y="168" width="136" height="28" as="geometry"/>
+        </mxCell>
+        <mxCell id="55" value="Trần dây P1: 2,91 Mbps" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=none;fontColor=#000000;fontSize=8.8;strokeWidth=1.4;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="609" y="186" width="166" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="56" value="&lt;b&gt;Đo thực tế (8,5–47 m): 2,59–2,60 Mbps&lt;/b&gt;&lt;br/&gt;Hiệu suất 87,5–87,6% • &lt;b&gt;0 BAD&lt;/b&gt; (down=1)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=8.8;strokeWidth=1.1;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="583" y="228" width="218" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="57" value="P2: 0,92M" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.6;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="826" y="246" width="82" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="58" value="P3→P4" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=8.6;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="916" y="268" width="82" height="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="59" value="&lt;b&gt;Độ dài dây dẫn L (m) — Nét liền + chấm đen: Goodput Test 3 đo thực tế (11 mốc); nét đứt: trần Goodput dây lý thuyết&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=9.8;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="92" y="328" width="908" height="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="60" value="" style="endArrow=none;startArrow=none;html=1;rounded=0;strokeColor=#000000;strokeWidth=1.0;fontColor=#000000;fontSize=11;fontFamily=Helvetica;fontStyle=1;dashed=1;dashPattern=6 4;labelBackgroundColor=#ffffff;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" y="358" as="sourcePoint"/>
+            <mxPoint x="1020" y="358" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="61" value="&lt;b&gt;(b) Ngân sách thời gian đo thực tế cho một khung 8192 B ở bậc P0_6M_PAR (5,93 Mbps thô → 4,78 Mbps đo ở 0,2 m)&lt;/b&gt;" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontColor=#000000;fontSize=13.0;fontStyle=0;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="10" y="366" width="1020" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="62" value="&lt;b&gt;Truyền tải dữ liệu 8192 B trên dây: 11.078 µs (80,7% tổng chu kỳ đo)&lt;/b&gt;" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=11.1;strokeWidth=1.6;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="20" y="402" width="740" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="63" value="&lt;b&gt;CPU &amp;amp; Yield (18,5%)&lt;/b&gt;&lt;br/&gt;~2.531 µs" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=9.6;strokeWidth=1.4;align=center;verticalAlign=middle;fontFamily=Helvetica;dashed=1;dashPattern=6 4;" vertex="1" parent="1">
+          <mxGeometry x="760" y="402" width="178" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="64" value="&lt;b&gt;0,8%&lt;/b&gt;&lt;br/&gt;110 µs" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=9.4;strokeWidth=2.0;align=center;verticalAlign=middle;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="938" y="402" width="82" height="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="65" value="&lt;b&gt;1. Khoảng 1 (0,2 – 8 m): P0_6M_PAR&lt;/b&gt;&lt;br/&gt;Tải 8192 B cho trần dây &lt;b&gt;5,86 Mbps (98,9%)&lt;/b&gt;.&lt;br/&gt;Đo thực tế 0,2–4,0 m đạt &lt;b&gt;4,73–4,75 Mbps&lt;/b&gt;&lt;br/&gt;(crc = 0, drop = 0); vùng biên 5,5–7,5 m giữ&lt;br/&gt;&lt;b&gt;4,47–4,69 Mbps&lt;/b&gt; nhờ ARQ phát lại (&lt;b&gt;0 BAD&lt;/b&gt;)." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=9.9;strokeWidth=1.2;align=left;verticalAlign=middle;fontFamily=Helvetica;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="20" y="464" width="322" height="114" as="geometry"/>
+        </mxCell>
+        <mxCell id="66" value="&lt;b&gt;2. Khoảng 2 (&amp;gt; 8 m, đo đến 47 m): P1_3M_PAR&lt;/b&gt;&lt;br/&gt;Vượt ngưỡng 8 m, giao thức tự hạ xuống P1&lt;br/&gt;(Training 36 ms hoặc Step-Down động &lt;b&gt;down=1&lt;/b&gt;)&lt;br/&gt;đạt phẳng &lt;b&gt;2,59–2,60 Mbps&lt;/b&gt; đến tận &lt;b&gt;47 m&lt;/b&gt;;&lt;br/&gt;hiệu suất tăng lên &lt;b&gt;87,5–87,6%&lt;/b&gt; do tỷ lệ CPU nhỏ hơn." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=9.9;strokeWidth=1.2;align=left;verticalAlign=middle;fontFamily=Helvetica;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="358" y="464" width="324" height="114" as="geometry"/>
+        </mxCell>
+        <mxCell id="67" value="&lt;b&gt;3. Độ tin cậy và thăm dò nâng bậc&lt;/b&gt;&lt;br/&gt;Cả 11 mốc đều đạt &lt;b&gt;Test 1: 10/10 PASS&lt;/b&gt; và&lt;br/&gt;&lt;b&gt;bad = 0&lt;/b&gt;. Tại 8,5 m, chu kỳ thăm dò sau 15 s&lt;br/&gt;(&lt;code&gt;Probe P0 → FAIL 1/2&lt;/code&gt;) từ chối nâng bậc&lt;br/&gt;khi dây chưa đủ điều kiện, tránh dao động tốc độ." style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=9.9;strokeWidth=1.2;align=left;verticalAlign=middle;fontFamily=Helvetica;spacingLeft=10;spacingRight=8;" vertex="1" parent="1">
+          <mxGeometry x="698" y="464" width="322" height="114" as="geometry"/>
         </mxCell>
       </root>
     </mxGraphModel>

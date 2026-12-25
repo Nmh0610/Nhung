@@ -1,9 +1,9 @@
 # ESP32-WROOM-32 Adaptive 2-Wire GPIO Link — Bản 5 Mô-đun (`ban-moi`, ~605 dòng lệnh)
 
-Đây là **bản rút gọn chia 5 mô-đun cho 5 thành viên (`ban-moi`)**, tổ chức gọn trong **7 tệp** (`671` dòng tổng / `605` dòng lệnh thực tế trong thư mục `main/`), sử dụng **5 bậc tốc độ** (`5,93 Mbps → 25 kbps`), đã kiểm chứng thực tế trên mạch ESP32-WROOM-32 tại dây `0,2 m` đạt **4,72–4,78 Mbps** (Test 1 **10/10 PASS**, `bad = 0`, `crc = 0`, Training `15 ms`).
+Đây là **bản rút gọn chia 5 mô-đun cho 5 thành viên (`ban-moi`)**, tổ chức gọn trong **7 tệp** (`671` dòng tổng / `605` dòng lệnh thực tế trong thư mục `main/`), sử dụng **5 bậc tốc độ** (`5,93 Mbps → 25 kbps`), đã kiểm chứng thực tế trên mạch ESP32-WROOM-32 qua **11 mốc độ dài dây từ `0,2 m` đến `47 m`** chia thành 2 khoảng hoạt động rõ rệt: **`0,2–8 m`** đạt **`4,47–4,78 Mbps`** (`P0_6M_PAR`) và **`> 8 m` đến `47 m`** ổn định **`2,59–2,60 Mbps`** (`P1_3M_PAR`), toàn bộ Test 1 **10/10 PASS** và **`bad = 0`**.
 
 > **Hai phiên bản tách riêng trên kho lưu trữ này:**
-> - Nhánh **`ban-moi`** *(nhánh hiện tại)*: bản 5 mô-đun cho 5 thành viên (`671` dòng tổng / `605` dòng lệnh), 5 bậc tốc độ (`5,93 Mbps → 25 kbps`), 2 chế độ vật lý (`2BIT_PAR` và `DIFF_MAJ5`), đã đo đạt **4,72–4,78 Mbps** ở `0,2 m`.
+> - Nhánh **`ban-moi`** *(nhánh hiện tại)*: bản 5 mô-đun cho 5 thành viên (`671` dòng tổng / `605` dòng lệnh), 5 bậc tốc độ (`5,93 Mbps → 25 kbps`), 2 chế độ vật lý (`2BIT_PAR` và `DIFF_MAJ5`), đã đo thực tế **11 mốc (`0,2–47 m`)** đạt **4,78 Mbps** ở dây ngắn (`0,2–8 m`) và **2,60 Mbps** ở dây dài (`> 8 m` đến `47 m`), `0 BAD`.
 > - Nhánh **`ban-cu`** *(và `main`)*: bản tối ưu hiệu năng đầy đủ 14 tệp (`3.205` dòng tổng), 8 bậc tốc độ (`14,55 Mbps → 25 kbps`), đạt **11,95–12,88 Mbps** trên dây ngắn kèm bộ báo cáo đo thực tế 12 mốc (`0,2–46 m`).
 
 ---
@@ -68,13 +68,20 @@
 | 3 | `P3_200K_DIFF` | Giả vi sai 5 mẫu | `5,00 µs` | `256 B` | 200 kbps | `P4` (25k) | 141,2 kbps (70,6%) |
 | 4 | `P4_25K_BASE` | Giả vi sai 5 mẫu | `40,0 µs` | `64 B` | 25 kbps | `P4` (25k) | 17,7 kbps (70,7%) |
 
-## 3. Tài Liệu Kèm Theo (`docs/`)
+## 3. Kết Quả Đo Thực Nghiệm Theo Hai Khoảng Độ Dài Dây (`0,2–47 m`)
+
+| Khoảng độ dài dây | Mốc đã đo thực tế | Profile ổn định | Test 1 | Goodput Test 3 | Hiệu suất `η` | `BAD` |
+|---|---|---|---:|---:|---:|---:|
+| **Khoảng 1 (`0,2 – 8 m`)** | `0,2; 0,4; 1,0; 1,4; 4,0; 5,5; 6,0; 7,5 m` | `P0_6M_PAR` (5,93 Mbps) | 10/10 (`95 ms`) | **4,47 – 4,75 Mbps** (đỉnh `4,78 Mbps`) | 75,4% – 80,1% | **0** |
+| **Khoảng 2 (`> 8 m`)** | `8,5; 9,5; 47 m` *(phẳng từ 9,5–47 m)* | `P1_3M_PAR` (2,96 Mbps) | 10/10 (`146–156 ms`) | **2,59 – 2,60 Mbps** | 87,5% – 87,6% | **0** |
+
+## 4. Tài Liệu Kèm Theo (`docs/`)
 
 - **Tài liệu mô tả thiết kế giao thức & cơ chế thích nghi:** [`docs/Tai_Lieu_Mo_Ta_Thiet_Ke_Giao_Thuc_Va_Co_Che_Thich_Nghi.docx`](docs/Tai_Lieu_Mo_Ta_Thiet_Ke_Giao_Thuc_Va_Co_Che_Thich_Nghi.docx) và [`docs/DESIGN.md`](docs/DESIGN.md).
-- **Báo cáo kết quả thực nghiệm (đã cập nhật mốc đo `0,2 m`, các mốc dài chờ điền):** [`docs/Bao_Cao_Ket_Qua_Thuc_Nghiem_HUST.docx`](docs/Bao_Cao_Ket_Qua_Thuc_Nghiem_HUST.docx).
+- **Báo cáo kết quả thực nghiệm (đầy đủ 11 mốc đo thực tế `0,2–47 m` theo 2 khoảng `0,2–8 m` và `> 8 m`):** [`docs/Bao_Cao_Ket_Qua_Thuc_Nghiem_HUST.docx`](docs/Bao_Cao_Ket_Qua_Thuc_Nghiem_HUST.docx).
 - **Bộ 12 sơ đồ kỹ thuật đen trắng:** thư mục `docs/drawio/` và ảnh PNG 300 DPI tại `docs/drawio/png/`.
 
-## 4. Đấu Nối Phần Cứng và Nạp Chương Trình
+## 5. Đấu Nối Phần Cứng và Nạp Chương Trình
 
 - Nối trực tiếp 2 dây dẫn: **`GPIO 32 ↔ GPIO 25`** (`W0`) và **`GPIO 33 ↔ GPIO 26`** (`W1`), không dùng linh kiện điện tử bổ sung và không dùng ngoại vi truyền thông chuyên dụng.
 - Mở **ESP-IDF Terminal** và chạy:
