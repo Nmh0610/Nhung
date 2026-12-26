@@ -36,9 +36,9 @@ Nhung/
 └── docs/
     ├── DESIGN.md                      # Mô tả thiết kế giao thức (Markdown)
     ├── HUONG_DAN_TRIEN_KHAI.md        # Tài liệu hướng dẫn triển khai này
-    ├── Huong_Dan_Trien_Khai_Va_Van_Hanh_ESP32.docx
-    ├── Tai_Lieu_Mo_Ta_Thiet_Ke_Giao_Thuc_Va_Co_Che_Thich_Nghi.docx
-    └── Bao_Cao_Ket_Qua_Thuc_Nghiem_HUST.docx
+    ├── Hướng dẫn triển khai.docx
+    ├── Tài liệu mô tả giao thức.docx
+    └── Báo cáo kết quả thực nghiệm.docx
 ```
 
 ---
